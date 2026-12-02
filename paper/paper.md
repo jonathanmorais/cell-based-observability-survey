@@ -6,9 +6,11 @@
 
 **Keywords:** cell-based architecture, cellular architecture, bulkhead, blast radius, fault isolation, shuffle sharding, deployment stamps, static stability, service mesh, observability, telemetry cardinality
 
+**Data and code:** the systematic-review data (search exports, screening logs, extraction) and the scripts that recompute every empirical number in this paper are openly available at https://github.com/jonathanmorais/cell-based-observability-survey
+
 ---
 
-## 1 Introduction
+## Introduction
 
 Modern online services are expected to stay available through hardware faults, network disruptions, bad deployments and overloads. A long line of engineering practice addresses this by limiting the *scope of impact* of a failure rather than trying to prevent every failure [@aws-cell; @aws-bulkhead]. The *cell-based architecture* is the most complete expression of this idea. A workload is divided into multiple isolated instances, called *cells*. Each cell is independent, shares no state with other cells and handles a subset of the overall requests [@aws-cell]. If a workload uses 10 cells to serve 100 requests and one cell fails, 90% of the requests are unaffected [@aws-cell].
 
@@ -22,7 +24,7 @@ Most of this knowledge lives in engineering blogs, design documents and provider
 
 This paper is a tutorial and overview for practitioners and researchers who design, run or study cellular systems. It is written in the style of a technical survey: it explains the building blocks, organises the evidence, and ends with a synthesis.
 
-### 1.1 Scope and Research Questions
+### Scope and Research Questions
 
 The scope is cell-based architecture in general: cloud services, SaaS platforms and microservice systems, whether cells are accounts, regions, availability zones, clusters, namespaces or groups of machines. Six questions guide the overview:
 
@@ -35,7 +37,7 @@ The scope is cell-based architecture in general: cloud services, SaaS platforms 
 
 Out of scope are cells in other domains (radio cells, battery cells, biological cells), hardware-level fault isolation, and isolation for security alone (sandboxing, lateral movement).
 
-### 1.2 Contributions
+### Contributions
 
 1. A cross-industry definition of the cell and its relatives, with a comparison of how major operators draw cell boundaries (Table 1).
 2. A taxonomy of interactions between cells, from the ideal of none to the shared components almost every real system keeps (Table 2).
@@ -43,7 +45,7 @@ Out of scope are cells in other domains (radio cells, battery cells, biological 
 4. A review of how isolation is observed and verified today, drawing on 23 primary studies from an earlier screening and on practitioner guidance (Table 5).
 5. A reference observability architecture for cellular systems, with each principle traced to the evidence (Table 6, Fig. 1), and a set of open problems.
 
-### 1.3 Survey Methodology
+### Survey Methodology
 
 The overview combines two academic searches with targeted engineering literature.
 
@@ -61,7 +63,7 @@ The overview combines two academic searches with targeted engineering literature
 
 **Limitations.** The search was targeted, not exhaustive. Engineering sources describe their own systems and are rarely independently verified. Several academic papers come from venues with weak review. Section 9 returns to these limits.
 
-### 1.4 Paper Organization
+### Paper Organization
 
 - Section 2: what a cell is (RQ1).
 - Section 3: whether and how cells communicate (RQ2).
@@ -72,13 +74,13 @@ The overview combines two academic searches with targeted engineering literature
 - Section 8: related surveys.
 - Section 9: conclusion and open problems.
 
-## 2 What Is a Cell? (RQ1)
+## What Is a Cell? (RQ1)
 
-### 2.1 From Bulkheads to Cells
+### From Bulkheads to Cells
 
 The cell takes its name from a ship's bulkheads, the vertical walls that split the hull into watertight compartments so that flooding in one does not sink the vessel [@aws-cell; @aws-bulkhead]. In software, the *bulkhead pattern* first meant separate resource pools, such as threads, connections or queues, per dependency or caller. A cell applies the same idea to the whole workload. AWS defines it as follows: a cell-based architecture "uses multiple isolated instances of a workload, where each instance is known as a cell. Each cell is independent, does not share state with other cells, and handles a subset of the overall workload requests" [@aws-cell].
 
-### 2.2 Anatomy: Router, Cells and Control Plane
+### Anatomy: Router, Cells and Control Plane
 
 AWS describes three components [@aws-cell]:
 - **The cell router.** It is "the thinnest possible layer", responsible for routing requests to the right cell, "and only that". It presents a single endpoint to clients.
@@ -87,7 +89,7 @@ AWS describes three components [@aws-cell]:
 
 The router uses a *partition key*, such as a customer, account or resource ID. The key should "align with the grain of the service", meaning the natural way the workload can be divided with minimal cross-cell interaction [@aws-cell]. Choosing the key is the most consequential design decision. A key that matches the access pattern keeps almost all work inside one cell. A key that cuts across it forces cells to talk to each other (Section 3).
 
-### 2.3 Relatives: Shards, Stamps, Shuffle Shards and Zones
+### Relatives: Shards, Stamps, Shuffle Shards and Zones
 
 Several neighbouring ideas are often confused with cells:
 
@@ -97,7 +99,7 @@ Several neighbouring ideas are often confused with cells:
 - **Availability zones as cells.** Slack made each AWS availability zone a cell. Its design is built so that "failure of a system within one AZ is contained within that AZ" and traffic can be drained from an AZ at the frontend [@slack-cells].
 - **Cells of cells.** Salesforce groups cells into *supercells*, which mark "a larger blast radius due to shared services across Cells" [@salesforce-hf]. WSO2's reference architecture uses "cell" for a group of related microservices behind a gateway, a different granularity closer to a bounded context [@wso2-cell].
 
-### 2.4 How Operators Draw Cell Boundaries
+### How Operators Draw Cell Boundaries
 
 Table 1 compares cell definitions across the sources. Two axes stand out:
 
@@ -120,13 +122,13 @@ Practitioner guidance favours fixed, predefined cell sizes. Smaller cells mean a
 | Physalia (AWS EBS) [@physalia] | Small replicated key-value store (Paxos group) | Volume / client | Very many tiny cells | Placement on shared nodes, limited by design |
 | WSO2 reference architecture [@wso2-cell] | Group of microservices behind a cell gateway | Functional domain | Not specified | Communication between cells via gateways |
 
-## 3 Do Cells Communicate? (RQ2)
+## Do Cells Communicate? (RQ2)
 
-### 3.1 The Ideal: No Communication
+### The Ideal: No Communication
 
 In the ideal cell architecture, cells never call each other. The router sends each request to exactly one cell, and the cell serves it end to end. AWS frames the partition key as the way to minimise cross-cell interactions [@aws-cell], and practitioner guidance is direct: "Avoid chatty communication between cells. Limiting dependencies between cells will help them maintain fault isolation and avoid cascading failures" [@infoq-adopt]. WSO2 expresses the same goal as a cohesion rule: "the number of component-component connections within a cell should be higher than the number that crosses the cell boundary" [@wso2-cell].
 
-### 3.2 In Practice: Six Kinds of Cross-Cell Interaction
+### In Practice: Six Kinds of Cross-Cell Interaction
 
 No system in our sources achieves zero interaction. The interactions fall into six kinds (Table 2).
 
@@ -158,25 +160,25 @@ No system in our sources achieves zero interaction. The interactions fall into s
 | Cross-cell reads/aggregation | Global feature → many cells | Fleet-wide views | Fan-out load; queries depend on every cell | [@gitlab-topo; @gitlab-obs] |
 | Explicit inter-cell APIs | Cell gateway ↔ cell gateway | Functional decomposition | Synchronous calls propagate failures | [@wso2-cell] |
 
-## 4 How Is Isolation Implemented? (RQ3)
+## How Is Isolation Implemented? (RQ3)
 
 Isolation must hold at every layer a request touches. Table 3 summarises the mechanisms by layer; the subsections give the details.
 
-### 4.1 Routing and Edge
+### Routing and Edge
 
 Draining traffic at the edge is the main lever for containing a failure. Slack's design goal was to remove as much traffic as possible from an AZ within five minutes, without user-visible errors. When undraining, operators can send as little as 1% of traffic back to the AZ to test whether it has really recovered [@slack-cells]. Draining is a *generic* mitigation: as long as the failure is contained within one AZ, it works even before the root cause is understood [@slack-cells].
 
 Router state needs care too. One practitioner design stores the cell mapping in an object store that the router reads, while a separate control plane manages its contents, so "the control plane can fail without affecting routing" [@infoq-adopt].
 
-### 4.2 Network
+### Network
 
 Within a cell, isolation means traffic stays inside it. Slack calls this *siloing*: a service is siloed if it "only receive[s] traffic from within their AZ and only send[s] traffic upstream to servers in their AZ". If no new user requests reach a siloed AZ, the services inside it quiesce on their own [@slack-cells]. DoorDash reportedly added zone-aware routing to its Envoy-based service mesh, which moved it toward AZ-based cells and cut data transfer across AZs [@doordash-zone; @infoq-dist]. In a service mesh, the same effect comes from locality-aware routing rules, but the standard mesh telemetry does not tell whether those rules hold (Section 6).
 
-### 4.3 Compute
+### Compute
 
 Cells get their own compute. At Roblox a cell is a set of machines that must be "largely uniform" so that workloads can move between cells quickly. A cell can be deactivated and even fully reprovisioned from its definition in the source repository, with all of its ~1,400 machines rebuilt by automated tools [@roblox-cells]. On Kubernetes, cells are typically separate clusters or namespaces [@A-mohan], and on serverless platforms separate accounts or function groups per tenant [@A-kumar].
 
-### 4.4 Data
+### Data
 
 Data isolation is the hardest layer.
 - **Separate data stores.** Azure stamps include their own data stores [@azure-stamps], and Okta's cells are shared-nothing down to the databases [@okta-wp].
@@ -184,13 +186,13 @@ Data isolation is the hardest layer.
 - **Keeping the database off the critical path.** Iqbal describes financial tax-calculation cells that use pre-computed state, so that a shared stateful dependency cannot propagate failures across the system [@A-iqbal].
 - **Failing over at the partition level.** Azure Cosmos DB, at tens of millions of partitions, fails over geographically *per partition* rather than per region [@A-cosmos].
 
-### 4.5 Deployment
+### Deployment
 
 Bad changes are among the most common causes of outages, so cells double as deployment waves.
 - Physalia assigns each cell exactly one deployment "colour", so a faulty rollout reaches only part of the fleet [@physalia].
 - Roblox's deployment tool automatically "stripes" a service across cells, so service owners do not have to design replication themselves [@roblox-cells].
 
-### 4.6 Control Plane
+### Control Plane
 
 AWS separates services into a control plane, which creates and changes resources, and a data plane, which provides the primary function. Data planes are "intentionally simpler", so "broad failure events are statistically less likely to occur in the data plane than the control plane" [@aws-fib]. *Static stability* takes this further: the data plane keeps working when the control plane is impaired. EC2 instances keep running even if new ones cannot be launched, and capacity is provisioned in advance in each zone instead of being launched after a failure [@aws-static].
 
@@ -199,7 +201,7 @@ The control plane can itself be divided into cells:
 - Salesforce is sharding its service-mesh control plane so that a control-plane issue "only affects a subset of services rather than the entire mesh" [@sf-mesh].
 - In wide-area networks, decentralising traffic-engineering controllers into slices limits a controller fault to its slice of the network [@A-devraj].
 
-### 4.7 Observability Plane
+### Observability Plane
 
 The observability stack is also a shared dependency, and so it needs isolation too.
 - **VTEX.** For years VTEX used one centralised observability vendor. When that tool was unavailable or ingestion was delayed, the whole engineering team lost visibility. VTEX moved to metric collection split into shards by business division, each writing to its own managed Prometheus workspace, so that faults "occur locally and not globally" [@vtex-amp].
@@ -218,16 +220,16 @@ The observability stack is also a shared dependency, and so it needs isolation t
 | Control plane | Separate control and data planes; static stability; cellular or sharded control planes | [@aws-fib; @aws-static; @physalia; @sf-mesh; @A-devraj] |
 | Observability | Collection and storage per cell, shard or geography; stack local to each cell; federated global queries | [@vtex-amp; @sf-argus; @gitlab-obs] |
 
-## 5 Where Does Isolation Break, and at What Cost? (RQ4)
+## Where Does Isolation Break, and at What Cost? (RQ4)
 
-### 5.1 Shared Components
+### Shared Components
 
 Every interaction in Table 2 is a potential break in isolation.
 - The router and lookup service are shared by design: every request depends on them. GitLab's design therefore treats its Topology Service as a critical component, targeting automatic failover with RTO and RPO under one minute for regional outages and 99.999% availability [@gitlab-topo].
 - Shared stateful dependencies are the classic path for propagation. Iqbal notes that when such dependencies are shared, "a single bottleneck propagates failures outward until the entire execution path degrades" [@A-iqbal].
 - Metadata, which governs partition assignment and service discovery, has been described as a more consequential failure domain than user data in large platforms [@A-jindal].
 
-### 5.2 Gray Failures and Imperfect Boundaries
+### Gray Failures and Imperfect Boundaries
 
 Isolation fails in subtle ways when a cell is only partly sick. Slack's motivating incident was a *gray failure*: intermittent faults on a network link between AZs degraded service, while different components had different views of the system's availability [@slack-cells].
 
@@ -237,15 +239,15 @@ Cell placement creates its own trade-off [@infoq-adopt]:
 
 Slack acknowledges that some services cannot be siloed, and its strongly consistent datastores (Vitess) made the migration harder [@slack-cells]. Isolation is therefore partial by design.
 
-### 5.3 Independence Has a Coordination Cost
+### Independence Has a Coordination Cost
 
 Fully independent cells can make decisions that conflict. In decentralised wide-area traffic engineering, autonomous slice controllers limit the blast radius of a controller fault. However, they can reach divergent traffic allocations that overload links by 30% beyond capacity [@A-devraj]. Isolation thus removes coordination, and with it some global guarantees.
 
-### 5.4 Propagation Through Calls
+### Propagation Through Calls
 
 When cells do call each other, or call a shared service, the usual microservice propagation mechanisms apply. Retry amplification compounds across tiers [@R00809]. Retry storms and thundering herds create load peaks; fixed retries produced peaks of about 3.1× baseline, against about 1.4× with jittered exponential backoff, in one Kubernetes experiment [@R00681]. Slow dependencies exhaust callers' queues [@R00681]. Containment patterns are well known: timeouts, circuit breakers, bulkheads per dependency, retry budgets and backoff with jitter [@aws-retries; @R00842]. Their scope matters, though. A circuit breaker scoped per service rather than per endpoint can widen the impact of a single faulty endpoint [@R00705].
 
-### 5.5 The Cost of Many Cells
+### The Cost of Many Cells
 
 Cells multiply everything that used to exist once:
 - **Infrastructure.** Single-tenant stamps need dedicated infrastructure [@azure-stamps].
@@ -271,17 +273,17 @@ Observability is a large part of this cost, and its history explains why the cel
 | Central observability | Monitoring as shared dependency | Everyone blind during incidents | Stacks per shard, cell or geography | [@vtex-amp; @sf-argus; @gitlab-obs] |
 | Many cells | Duplication of infrastructure and operations | Higher cost; drift between cells | Automation; fixed cell sizes; infrastructure as code | [@azure-stamps; @okta-wp; @roblox-cells; @infoq-adopt] |
 
-## 6 How Is Isolation Observed and Verified Today? (RQ5)
+## How Is Isolation Observed and Verified Today? (RQ5)
 
-### 6.1 Practitioner Guidance: Make Observability Cell-Aware
+### Practitioner Guidance: Make Observability Cell-Aware
 
 Provider guidance is clear about the goal but short on method. AWS states that "your entire observability stack needs to be cell-aware". It should be possible "to track each request and identify which cell it is destined for", giving operators "a new dimension to observe and react to" [@aws-cell-obs]. Practitioner guidance asks for aggregate and per-cell views of the number of cells, health, performance and cost. It notes that "additional tagging standards may be needed to get cell-level views" [@infoq-adopt]. GitLab's design adds a requirement for a unified global view across cells that "fans out to each cell, avoiding duplicate data storage", and routes alerts from cells to a global Alertmanager [@gitlab-obs].
 
-### 6.2 What Standard Telemetry Provides
+### What Standard Telemetry Provides
 
 In mesh-based systems, the data plane sees every request between services. Istio's standard metrics count requests, latency and bytes, keyed by source and destination workload, namespace, service and response code, with a `reporter` label telling which proxy reported [@istio-metrics]. There is no cell dimension. A cell identity exists only if it can be derived from existing labels, for example when each cell is a namespace. Otherwise it has to be added through the Telemetry API's `tagOverrides` [@istio-telapi-task; @istio-telapi-ref], at a cost in cardinality.
 
-### 6.3 What the Research Literature Measures
+### What the Research Literature Measures
 
 The 23 studies from Search 1 show how isolation is measured in research.
 - **Blast radius has three operational definitions:**
@@ -305,18 +307,18 @@ None of the 23 studies attributes telemetry to cells keyed by partition, defines
 | Mesh telemetry as topology | Workload-to-workload traffic | Continuous | No | [@R00021; @R00008; @istio-metrics] |
 | Per-failure-domain sidecar telemetry | Blast radius and containment time per datacentre | During deployments | Datacentre, not cell | [@R00227] |
 
-### 6.4 Gaps
+### Gaps
 
 1. **G1. No continuous leakage measure.** No source measures, from production traffic, how much traffic or how many errors cross cell boundaries.
 2. **G2. The cell is not a telemetry dimension by default.** It has to be added through tags or derived from existing labels, and guidance does not say how.
 3. **G3. Global views risk becoming a shared dependency.** Only GitLab's design and Salesforce's Argus address this explicitly, with fan-out or federated queries instead of one central store [@gitlab-obs; @sf-argus].
 4. **G4. Cost limits detail.** Cardinality pressure leads operators to drop the detailed dimensions needed to find *which* workload pair leaks (Section 5.5).
 
-## 7 A Reference Observability Architecture for Cellular Systems (RQ6)
+## A Reference Observability Architecture for Cellular Systems (RQ6)
 
 The evidence in Sections 2–6 points to a set of design principles. Each is traced to the sources that motivate it (Table 6). Fig. 1 shows the resulting architecture. It is a synthesis, not an evaluated system: the individual elements exist in the sources, but no source describes them together.
 
-### 7.1 Principles
+### Principles
 
 **O1. The observability plane is cellular too.** Each cell runs its own collection, storage and alerting, deployed and changed through the same process as the cell [@gitlab-obs]. A failure of monitoring in one cell must not blind the others, and a failure of the global stack must not blind any cell [@vtex-amp; @gitlab-obs].
 
@@ -374,7 +376,7 @@ flowchart TB
 | O7 Health and leakage feed routing | RQ3 | Health-aware Topology Service [@gitlab-topo]; drains [@slack-cells] |
 | O8 Business use (optional) | RQ1 | Partition key per customer [@aws-cell]; cost allocation [@opencost] |
 
-### 7.2 An Instantiation on Kubernetes and Istio
+### An Instantiation on Kubernetes and Istio
 
 One way to realise the architecture, proposed here and not yet evaluated, is the following:
 - each cell is a Kubernetes namespace, or a group of namespaces, with its own Prometheus-compatible collector and alerting (O1);
@@ -384,7 +386,7 @@ One way to realise the architecture, proposed here and not yet evaluated, is the
 
 In Istio's ambient mode, L7 telemetry exists only at waypoint proxies, so attributing traffic to cells must be re-derived for that data path [@istio-ambient].
 
-## 8 Related Work
+## Related Work
 
 **Cell-based architecture.** No academic survey of cell-based architecture appeared in our searches. The closest systematic treatments are practitioner series [@infoq-dist; @infoq-adopt] and provider guidance [@aws-cell; @azure-stamps]. Academic papers address single aspects: cellular control planes [@physalia], shard management [@shardmgr], decentralised controllers [@A-devraj], partition-level failover [@A-cosmos], and data within cells [@A-lal; @A-iqbal].
 
@@ -394,9 +396,9 @@ In Istio's ambient mode, L7 telemetry exists only at waypoint proxies, so attrib
 
 **Positioning.** This overview is, to our knowledge, the first to join the definition, communication patterns and isolation mechanisms of cells with the question of how their isolation is observed. It closes with an observability architecture derived from that evidence.
 
-## 9 Conclusion and Open Problems
+## Conclusion and Open Problems
 
-### 9.1 Answers to the Research Questions
+### Answers to the Research Questions
 
 - **RQ1.** A cell is a complete, independent copy of a workload serving a subset of requests chosen by a partition key. Industry draws the boundary at very different levels, from an AZ or about 1,400 machines down to a small replicated store.
 - **RQ2.** Cells do communicate. Even well-designed systems keep a router and lookup plane, shared global services, replication, customer migration and fleet-wide aggregation. The ideal is not zero interaction but a small, known and controlled set of interactions.
@@ -405,7 +407,7 @@ In Istio's ambient mode, L7 telemetry exists only at waypoint proxies, so attrib
 - **RQ5.** Isolation is verified mostly through dashboards, drains and planned experiments. Telemetry is rarely cell-aware by default, and no source measures leakage between cells continuously in production.
 - **RQ6.** Observability for cellular systems should itself be cellular. The global view stays off the critical path, the cell is a first-class dimension of every signal, leakage is measured continuously against an allow-list of interactions, shared components are observed as shared, and storage is chosen so that the cell dimension stays affordable.
 
-### 9.2 Open Problems
+### Open Problems
 
 1. **P1. Leakage measures validated against failures.** Define, compute and validate M, L and error leakage on real or benchmark systems [@deathstar], comparing them with experimental blast-radius measures [@R00630; @R00006].
 2. **P2. Cell attribution beyond namespaces.** Handle cells that span clusters, accounts or regions, traffic entering through ingress, and ambient meshes [@istio-ambient].
@@ -413,7 +415,7 @@ In Istio's ambient mode, L7 telemetry exists only at waypoint proxies, so attrib
 4. **P4. Observing gray failures per cell.** Detect partial, inconsistent failures that make drain decisions hard [@slack-cells].
 5. **P5. Empirical evidence on cells.** Collect cross-company data on cell sizes, interaction types and incident containment. Today this knowledge is almost entirely self-reported by operators.
 
-### 9.3 Closing
+### Closing
 
 Cell-based architecture promises that a failure in one cell stays in that cell. The sources show that the promise holds only partly. Cells keep a small set of shared components and interactions, and operators accept partial isolation where full isolation is impractical. That makes observing isolation essential, and today's tools are poorly suited to it: telemetry is keyed by workload, global monitoring is itself a shared dependency, and containment is measured only during experiments. Making observability cellular, with the cell as a first-class dimension and continuous measures of leakage, is the step that would let cellular systems verify the isolation they are built to provide.
 

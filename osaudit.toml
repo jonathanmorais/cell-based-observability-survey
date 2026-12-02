@@ -36,7 +36,160 @@ instruments = ["scripts/quality.py"]
 
 # ---------------------------------------------------------------------------
 # Numbers the review does not itself produce: values quoted from the cited
-# engineering and academic sources, and a few structural constants. Each is
-# allowed with the reason and the citation key it comes from. (Filled in after
-# the first `osaudit numbers` run enumerated every untraced number.)
+# engineering and academic sources, and the search-window years. Each is
+# allowed with the reason and the citation key it comes from. Enumerated by
+# `osaudit numbers`; the review's own numbers all trace to results/ above.
 # ---------------------------------------------------------------------------
+
+[[numbers.allow]]
+value = "100"
+reason = "AWS illustrative example: 10 cells serving 100 requests"
+cite = "aws-cell"
+
+[[numbers.allow]]
+value = "90%"
+reason = "AWS illustrative example: if 1 of 10 cells fails, 90% of requests are unaffected"
+cite = "aws-cell"
+
+[[numbers.allow]]
+value = "18"
+reason = "Slack moved its critical services to a cellular design over about 18 months"
+cite = "slack-cells"
+
+[[numbers.allow]]
+value = "70%"
+reason = "Roblox served more than 70% of its back-end traffic from cells"
+cite = "roblox-cells"
+
+[[numbers.allow]]
+value = "28"
+reason = "shuffle sharding: 8 workers, 2 per customer give 28 possible shuffle shards"
+cite = "shuffle"
+
+[[numbers.allow]]
+value = "1,400"
+reason = "a Roblox cell is about 1,400 machines"
+file = "paper/paper.md"
+line = 107
+occurrence = 1
+
+[[numbers.allow]]
+value = "1,400"
+reason = "Table 1: a Roblox cell is about 1,400 machines"
+file = "paper/paper.md"
+line = 118
+occurrence = 1
+
+[[numbers.allow]]
+value = "1,400"
+reason = "a Roblox cell's ~1,400 machines can be rebuilt by automated tools"
+file = "paper/paper.md"
+line = 179
+occurrence = 1
+
+[[numbers.allow]]
+value = "1,400"
+reason = "RQ1 answer: industry cells range down from about 1,400 machines (Roblox)"
+file = "paper/paper.md"
+line = 403
+occurrence = 1
+
+[[numbers.allow]]
+value = "30,000"
+reason = "Roblox runs about 30,000 machines in cells"
+cite = "roblox-cells"
+
+[[numbers.allow]]
+value = "9"
+reason = "Okta reported 9 production cells in 2021"
+cite = "okta-wp"
+
+[[numbers.allow]]
+value = "99.999%"
+reason = "GitLab targets 99.999% availability for the Topology Service"
+cite = "gitlab-topo"
+
+[[numbers.allow]]
+value = "30%"
+reason = "decentralised slice controllers can overload links by 30% beyond capacity"
+cite = "A-devraj"
+
+[[numbers.allow]]
+value = "3.1"
+reason = "fixed retries produced load peaks of about 3.1x baseline in a Kubernetes experiment"
+cite = "R00681"
+
+[[numbers.allow]]
+value = "1.4"
+reason = "jittered exponential backoff produced about 1.4x baseline"
+cite = "R00681"
+
+[[numbers.allow]]
+value = "6.6"
+reason = "Uber's M3 held more than 6.6 billion time series"
+cite = "m3"
+
+[[numbers.allow]]
+value = "7,000"
+reason = "Grafana Mimir needed about 7,000 CPU cores for 1 billion active series"
+cite = "mimir"
+
+[[numbers.allow]]
+value = "30"
+reason = "Grafana Mimir needed about 30 TiB of RAM for 1 billion active series"
+cite = "mimir"
+
+[[numbers.allow]]
+value = "41%"
+reason = "VTEX cut its observability investment by about 41% after sharding collection"
+cite = "vtex-amp"
+
+[[numbers.allow]]
+value = "38%"
+reason = "blast radius: 38% of requests affected without containment on a payment topology"
+cite = "R00630"
+
+[[numbers.allow]]
+value = "1.2%"
+reason = "blast radius: 1.2% of requests affected with a full containment framework"
+cite = "R00630"
+
+[[numbers.allow]]
+value = "728"
+reason = "Search 2 returned 728 raw records before the keyword filter; recorded in data/raw/search1/search_log_arxiv_semanticscholar.md. The live API result set is not byte-reproducible offline, so the post-filter candidates (226, recomputed in results/search2.json) are committed in data/raw/search2/candidates.json"
+
+[[numbers.allow]]
+value = "2010"
+reason = "start of the Search 2 publication window (2010-2026); a search parameter, not a result"
+
+[[numbers.allow]]
+value = "2016"
+reason = "start of the Search 1 publication window (2016-2026); a search parameter, not a result"
+
+[[numbers.allow]]
+value = "2021"
+reason = "Okta reported 9 production cells in 2021"
+file = "paper/paper.md"
+line = 121
+occurrence = 1
+
+[[numbers.allow]]
+value = "2021"
+reason = "Coinbase's Datadog bill was reported at $65M for 2021"
+file = "paper/paper.md"
+line = 260
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "end of the Search 1 publication window (2016-2026); a search parameter"
+file = "paper/paper.md"
+line = 52
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "end of the Search 2 publication window (2010-2026); a search parameter"
+file = "paper/paper.md"
+line = 57
+occurrence = 1
