@@ -1,0 +1,37 @@
+{
+  "id": "R00752",
+  "bib": {
+    "authors": "Lin Zhou, Xiang He",
+    "title": "Dependency-Aware Root Cause Analysis and Automated Fault Recovery for Cloud-Native Microservices",
+    "venue": "Journal of Computer Science and Electrical Engineering",
+    "year": "2022",
+    "volume_issue_pages": "Volume 4, Issue 1, Pp 72-80",
+    "doi": "10.61784/jcsee4157"
+  },
+  "study_type": "technique proposal",
+  "context": "Three evaluation systems: (1) Sock-Shop, the public RCD release collected in 2022 on the Sock Shop application running on Kubernetes, 13 containers, CPU and memory hogs injected into five services with five runs each, Prometheus per-second CPU/memory metrics plus latency percentiles of three services, 50 incidents (p.4, p.5); (2) GAIA MicroSS (CloudWise, July 2021 release): 10 services (web, mobile, log, Redis-access, database-access, two replicas each) on 4 hosts, container metrics, 28.7 million spans, 382 single-root incidents (p.5); (3) SYN-50 synthetic multimodal benchmark: 5 topologies x 50 services, about four services per host, 200 incidents (p.5); scalability tested on synthetic topologies up to 200 services (p.8). No service mesh (Istio/Linkerd/Envoy/Cilium) is mentioned (NR).",
+  "strands": ["S-OBS", "S-ISO"],
+  "rq1_signals": "Heterogeneous metrics, distributed traces and logs (p.1). Per-service telemetry channels: CPU, memory, network and disk utilization, exclusive span latency (excl), originating span errors (eorig), error logs (log), inclusive latency (lat), error ratio (err), throughput (cnt); channels may be missing because of partial instrumentation (p.3). Trace features come from joining spans across services via parent identifiers: exclusive latency (span duration minus child-span durations) and error origin (erroneous span with no erroneous children), aggregated per service and minute (p.3). On GAIA, eight container metrics per service plus seven trace features per service and minute (mean and 95th-percentile inclusive and exclusive latency, error ratio, error-origin count, throughput) (p.5). Sock-Shop uses Prometheus metrics (p.4). Attribution units: service (root-cause ranking over services V), host (host layer h(v) for co-location), and the call graph G_c recovered from parent-child span relations or the reference architecture (p.3, p.5). Uninstrumented services get a latent indicator inferred from their callers (p.3).",
+  "rq2_isolation": "Failure propagation is modeled on a two-layer dependency graph: call edges carry latency and errors toward callers and traffic shifts toward callees, and co-location (host) edges carry resource contention. Each propagation path is gated by the hypothesized root's own outward-visible degradation (Eqs. 6-8) (p.3-4). Blast radius is defined in DARE-Heal as B(s) = sum over u in Anc(s) of 0.7^d(u,s), 'the attenuated number of services that depend on s', and enters the action cost C(s,a) = t_a + t_ver + mu*D_a*(1+B(s)) with mu=0.5 (p.4). Disruption metric: downtime weighted by (1+B(s)) (p.5). Evaluation: fault injection datasets (CPU/memory hogs, file-missing, access-denied, latency, disk, application error) and closed-loop replay in a simulator whose action effectiveness deviates from the runbook prior by Gaussian noise (SD 0.1), 20 random seeds per incident (p.4-5). Results: the blast-radius term lowers disruption imposed on dependent services by 8.7% on GAIA and 18.7% on SYN-50 compared with the planner without it, at nearly identical MTTR (p.7); DARE-Heal success within 5 actions 86.7% (GAIA), 95.0% (SYN-50), 99.1% (Sock-Shop); MTTR reduced from 10.94 to 7.76 min on GAIA (-29.1%) and from 23.40 to 4.94 min on SYN-50 (-78.9%) versus restart-based remediation (p.7).",
+  "rq3_cardinality": "Aggregation only: trace features aggregated per service and minute; GAIA container metrics aggregated to one minute (p.3, p.5). The paper notes that some GAIA CPU injections last about three seconds, far below the one-minute aggregation interval (p.6). Scoring cost is O(|V|(|V|+|E_c|)) per incident (p.4). No treatment of label cardinality, sampling or storage back-end (TSDB vs columnar/OLAP) (NR).",
+  "rq4_isolation_unit_as_dimension": "No. Services are mapped to hosts (host layer h(v)) and co-location edges are used to model resource contention between services on the same host (p.3, p.4), but host is not treated as an isolation boundary and traffic/errors crossing cell, shard, tenant or fault-domain boundaries are not measured.",
+  "rq5_export_business": "NR",
+  "evaluation": "Root-cause localization (AC@1, AC@3, Avg@5, runtime) against eight baselines (N-Sigma, epsilon-Diagnosis, MicroRCA, CloudRanger, CIRCA, RCD, TraceRCA, MicroRank) on Sock-Shop (50 incidents), GAIA (382 incidents) and SYN-50 (200 incidents) (p.5-6); ablation of components (p.6); fault-type inference accuracy (p.7); closed-loop recovery in a simulator with 20 seeds per incident, reporting success rate within K=5 actions, MTTR with 30-min escalation penalty, actions, and disruption (p.5, p.7-8); scalability up to 200 services and parameter sensitivity (p.8).",
+  "key_findings": [
+    "DARE attains top-1 accuracy of 1.000 (Sock-Shop), 0.817 (GAIA) and 0.930 (SYN-50), matching or exceeding all eight baselines; strongest GAIA baseline is epsilon-Diagnosis at 0.743 (p.6).",
+    "History calibration is decisive on GAIA: without it AC@1 drops by 39.0 points to 0.427; trace-intrinsic evidence adds 8.0 points and latent-state inference 5.0 points on SYN-50 (p.6).",
+    "DARE-Heal recovers 86.7% of GAIA incidents within five actions and reduces MTTR by 29.1% (GAIA) and 78.9% (SYN-50) relative to restart-based remediation (p.7).",
+    "The blast-radius cost term lowers disruption to dependent services by 8.7% (GAIA) and 18.7% (SYN-50) at nearly identical MTTR; DARE keeps AC@1 of 0.875 at 200 services with 220 ms per incident (p.7-8)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "yes",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "yes",
+    "Q5_results_quantified": "yes",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "partly",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "No threats-to-validity section; only dataset-level limitations noted (13.0% of GAIA memory injections show no memory deviation; short CPU injections) (p.6). Recovery results come from a simulator, not real execution (p.5). Datasets are public (GAIA, Sock-Shop/RCD) but no code or SYN-50 generator is released (p.9). Scope note: not a service-mesh study. PDF file metadata shows creation/modification date 2026-11-19, inconsistent with the printed 2022 publication year (file metadata, not paper text)."
+  }
+}

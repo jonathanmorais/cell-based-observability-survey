@@ -1,0 +1,37 @@
+{
+ "id": "R00197",
+ "bib": {
+  "authors": "Vijaya Lakshmi G, Aparna S",
+  "title": "AI-Driven Self-Healing System for Real-Time Software Incident Management",
+  "venue": "International Journal for Research in Applied Science & Engineering Technology (IJRASET)",
+  "year": "2026",
+  "volume_issue_pages": "Volume 14 Issue IX, Sep 2026, pp. 763-771 (p.1, p.2-p.10)",
+  "doi": "10.22214/ijraset.2026.84917"
+ },
+ "study_type": "technique proposal",
+ "context": "Self-built microservice monitoring and self-healing prototype: edge reverse-proxy telemetry gateway intercepting inter-service HTTP requests, Redis Stack in-memory layer (Count-Min Sketch, Cuckoo Filter, Redis Streams, Pub/Sub), Python/scikit-learn-style AI service (Isolation Forest + Z-score), Node.js backend orchestrator with WebSocket dashboard (p.4, p.5). Scale: 24 monitored endpoints, 50-client simulated user grid, host with 12 threads and 7.9 GB RAM (p.7, p.9). No service-mesh platform (Istio/Linkerd/Envoy) or Kubernetes deployment named; Kubernetes only mentioned as future multi-cluster work (p.9).",
+ "strands": ["S-OBS", "S-CARD"],
+ "rq1_signals": "Signals: per-endpoint request counts and HTTP status-code counts captured by a reverse-proxy gateway and stored in Count-Min Sketches; inter-service call pairs stored in Cuckoo Filters for service-mesh topology/dependency graph; no raw text logs written to disk (p.4, p.5). Aggregated every 5 s into an 18-dimensional unit-sum normalized vector (7 endpoint metrics + 11 HTTP status code frequencies) appended to a Redis Stream (p.4, p.5). Dashboard also shows response time, per-user latency/throughput/error rate, health index, host CPU and memory (p.6, p.7, p.9). Attribution units: endpoint/route, HTTP status code, service-to-service edge, individual user/client session (p.4, p.7, p.8). Tools: Redis Stack, Redis Streams/Pub/Sub, Isolation Forest, Node.js, WebSockets (p.4, p.5). Distributed tracing is explicitly avoided due to overhead (p.3).",
+ "rq2_isolation": "NR. Fault containment/blast radius is not defined or measured; 'isolation' refers only to the Isolation Forest anomaly-isolation algorithm (p.5). Closest content: per-user tracking said to 'isolate localized client anomalies without needing to flag the entire cluster as degraded' (50-client grid: 44 Healthy, 2 Warning, 4 Critical) (p.7); remediation actions listed as circuit-breaking, rate-limiting, state resets, service restarts, resource allocation, traffic management, without measurement of their effect on propagation (p.2, p.4). Evaluation via synthetic anomaly/outlier-vector injection (p.6).",
+ "rq3_cardinality": "Raw event storage replaced by probabilistic sketches: Count-Min Sketch (width 100,000, depth 10) for endpoint and status-code frequencies with constant-time updates and bounded overestimation; Cuckoo Filters (partial-key cuckoo hashing) for inter-service edge membership with minimal memory (p.4, p.8). Aggregation into normalized 5-second window vectors stored in an append-only Redis Stream (in-memory) (p.4, p.5). Claimed to decouple telemetry collection cost from request volume (p.9). No sampling, label-cardinality analysis, TSDB or columnar/OLAP back-end discussed.",
+ "rq4_isolation_unit_as_dimension": "No",
+ "rq5_export_business": "NR. Only mention: forensic incident log supports structured JSON and CSV exports for post-incident audits and reporting (p.8); no data lake/warehouse/OLAP export or business use.",
+ "evaluation": "Eight functional test cases (TC-01 to TC-08) reported as Passed: proxy ingestion, aggregation, baseline training on first 30 fingerprints, injected outlier vector detection (prediction = -1), traffic surge 445 req/s vs 317 req/s baseline (Z = 2.75), demo anomaly injection, self-healing lifecycle, and throughput across 24 endpoints (p.6). Live streaming telemetry workload with simulated faults over a 25-minute timeline, 50 simulated concurrent users; results read from dashboard panels (p.6-p.9). No baseline comparison, no detection accuracy metrics (precision/recall), no workload generator described.",
+ "key_findings": [
+  "Ingestion sustained 124 messages/s across 24 monitored endpoints with host CPU saturation reported at 0.0% (across 12 threads) (p.7, p.9).",
+  "Memory pressure 86.8% (6.6 GB of 7.9 GB) during anomaly injection; RAM averaged 86.4%, peaking at 92.6%, over a 25-minute run (p.7, p.9).",
+  "Z-score detection flagged latency anomalies of 120 ms (Z = 4.25) and 124 ms (Z = 5.26) against an 87 ms baseline; 100 recorded events classified as 42 Traffic Spikes, 18 Error Spikes, 40 Latency Anomalies (p.7, p.9).",
+  "Count-Min Sketch status tracking recorded 383,109 HTTP 200, 95,377 HTTP 201 and 116 HTTP 500 events; all logged incidents shown as Resolved after automated remediation (p.8)."
+ ],
+ "quality": {
+  "Q1_aims_clear": "yes",
+  "Q2_context_described": "partly",
+  "Q3_method_reproducible": "partly",
+  "Q4_empirical_evaluation": "partly",
+  "Q5_results_quantified": "partly",
+  "Q6_threats_limitations_discussed": "no",
+  "Q7_artifacts_available": "no",
+  "peer_reviewed": "unclear",
+  "integrity_flags": "Reference list (13 items, incl. Xen virtualization and LSTM) is never cited in the text (p.10); results are read from dashboard screenshots without described workload generator, baselines, or detection accuracy metrics (p.6-p.9); 0.0% CPU at 124 msgs/s reported without measurement method (p.7, p.9); inconsistent health index during anomaly (60% in TC-05, p.6 vs 65%, p.7); 'Predictive Neural Engine' labeled in figures although the method is Isolation Forest/Z-score (p.7); remediation effectiveness asserted ('all Resolved') without describing actions taken or recovery times (p.8)."
+ }
+}

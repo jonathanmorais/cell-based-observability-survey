@@ -1,0 +1,76 @@
+TY  - CONF
+TI  - AdaptiFlow: An Extensible Framework for Event-Driven Autonomy in Cloud Microservices
+AU  - Brice Arléon Zemtsop Ndadji
+AU  - Simon Bliudze
+AU  - Clément Quinton
+PY  - 2025
+T2  - arXiv
+AB  - Modern cloud architectures demand self-adaptive capabilities to manage dynamic operational conditions. Yet, existing solutions often impose centralized control models ill-suited to microservices decentralized nature. This paper presents AdaptiFlow, a framework that leverages well-established principles of autonomous computing to provide abstraction layers focused on the Monitor and Execute phases of the MAPE-K loop. By decoupling metrics collection and action execution from adaptation logic, AdaptiFlow enables microservices to evolve into autonomous elements through standardized interfaces, preserving their architectural independence while enabling system-wide adaptability. The framework introduces: (1) Metrics Collectors for unified infrastructure/business metric gathering, (2) Adaptation Actions as declarative actuators for runtime adjustments, and (3) a lightweight Event-Driven and rule-based mechanism for adaptation logic specification. Validation through the enhanced Adaptable TeaStore benchmark demonstrates practical implementation of three adaptation scenarios targeting three levels of autonomy self-healing (database recovery), self-protection (DDoS mitigation), and self-optimization (traffic management) with minimal code modification per service. Key innovations include a workflow for service instrumentation and evidence that decentralized adaptation can emerge from localized decisions without global coordination. The work bridges autonomic computing theory with cloud-native practice, providing both a conceptual framework and concrete tools for building resilient distributed systems. Future work includes integration with formal coordination models and application of adaptation techniques relying on AI agents for proactive adaptation to address complex adaptation scenarios.
+DO  - 10.4204/EPTCS.438.7
+UR  - http://arxiv.org/abs/2512.23499v1
+ER  - 
+
+TY  - CONF
+TI  - A Comparative Study of Delta Parquet, Iceberg, and Hudi for Automotive Data Engineering Use Cases
+AU  - Dinesh Eswararaj
+AU  - Ajay Babu Nellipudi
+AU  - Vandana Kollati
+PY  - 2025
+T2  - arXiv
+AB  - The automotive industry generates vast amounts of data from sensors, telemetry, diagnostics, and real-time operations. Efficient data engineering is critical to handle challenges of latency, scalability, and consistency. Modern data lakehouse formats Delta Parquet, Apache Iceberg, and Apache Hudi offer features such as ACID transactions, schema enforcement, and real-time ingestion, combining the strengths of data lakes and warehouses to support complex use cases. This study presents a comparative analysis of Delta Parquet, Iceberg, and Hudi using real-world time-series automotive telemetry data with fields such as vehicle ID, timestamp, location, and event metrics. The evaluation considers modeling strategies, partitioning, CDC support, query performance, scalability, data consistency, and ecosystem maturity. Key findings show Delta Parquet provides strong ML readiness and governance, Iceberg delivers high performance for batch analytics and cloud-native workloads, while Hudi is optimized for real-time ingestion and incremental processing. Each format exhibits tradeoffs in query efficiency, time-travel, and update semantics. The study offers insights for selecting or combining formats to support fleet management, predictive maintenance, and route optimization. Using structured datasets and realistic queries, the results provide practical guidance for scaling data pipelines and integrating machine learning models in automotive applications.
+DO  - 10.14445/23488387/IJCSE-V12I17P104
+UR  - http://arxiv.org/abs/2508.13396v1
+ER  - 
+
+TY  - CONF
+TI  - ByteHouse: ByteDance's Cloud-Native Data Warehouse for Real-Time Multimodal Data Analytics
+AU  - Yuxing Han
+AU  - Yu Lin
+AU  - Yifeng Dong
+AU  - Xuanhe Zhou
+AU  - Xindong Peng
+AU  - Xinhui Tian
+AU  - Zhiyuan You
+AU  - Yingzhong Guo
+AU  - Xi Chen
+AU  - Weiping Qu
+AU  - Tao Meng
+AU  - Dayue Gao
+AU  - Haoyu Wang
+AU  - Liuxi Wei
+AU  - Huanchen Zhang
+AU  - Fan Wu
+PY  - 2026
+T2  - arXiv
+AB  - With the rapid rise of intelligent data services, modern enterprises increasingly require efficient, multimodal, and cost-effective data analytics infrastructures. However, in ByteDance's production environments, existing systems fall short due to limitations such as I/O-inefficient multimodal storage, inflexible query optimization (e.g., failing to optimize multimodal access patterns), and performance degradation caused by resource disaggregation (e.g., loss of data locality in remote storage). To address these challenges, we introduce ByteHouse (https://bytehouse.cloud), a cloud-native data warehouse designed for real-time multimodal data analytics. The storage layer integrates a unified table engine that provides a two-tier logical abstraction and physically consistent layout, SSD-backed cluster-scale cache (CrossCache) that supports shared caching across compute nodes, and virtual file system (NexusFS) that enable efficient local access on compute nodes. The compute layer supports analytical, batch, and incremental execution modes, with tailored optimizations for hybrid queries (e.g., runtime filtering over tiered vector indexes). The control layer coordinates global metadata and transactions, and features an effective optimizer enhanced by historical execution traces and AI-assisted plan selection. Evaluations on internal and standard workloads show that ByteHouse achieves significant efficiency improvement over existing systems.
+UR  - http://arxiv.org/abs/2602.08226v2
+ER  - 
+
+TY  - CONF
+TI  - ByteCard: Enhancing ByteDance's Data Warehouse with Learned Cardinality Estimation
+AU  - Yuxing Han
+AU  - Haoyu Wang
+AU  - Lixiang Chen
+AU  - Yifeng Dong
+AU  - Xing Chen
+AU  - Benquan Yu
+AU  - Chengcheng Yang
+AU  - Weining Qian
+PY  - 2024
+T2  - arXiv
+AB  - Cardinality estimation is a critical component and a longstanding challenge in modern data warehouses. ByteHouse, ByteDance's cloud-native engine for extensive data analysis in exabyte-scale environments, serves numerous internal decision-making business scenarios. With the increasing demand for ByteHouse, cardinality estimation becomes the bottleneck for efficiently processing queries. Specifically, the existing query optimizer of ByteHouse uses the traditional Selinger-like cardinality estimator, which can produce substantial estimation errors, resulting in suboptimal query plans. To improve cardinality estimation accuracy while maintaining a practical inference overhead, we develop a framework ByteCard that enables efficient training and integration of learned cardinality estimators. Furthermore, ByteCard adapts recent advances in cardinality estimation to build models that can balance accuracy and practicality (e.g., inference latency, model size, training overhead). We observe significant query processing speed-up in ByteHouse after replacing the existing cardinality estimator with ByteCard for several optimization scenarios. Evaluations on real-world datasets show the integration of ByteCard leads to an improvement of up to 30% in the 99th quantile of latency. At last, we share our valuable experience in engineering advanced cardinality estimators. This experience can help ByteHouse integrate more learning-based solutions on the critical query execution path in the future.
+UR  - http://arxiv.org/abs/2403.16110v3
+ER  - 
+
+TY  - CONF
+TI  - Predicting Lakehouse Performance in Clouds: An Empirical Exploration of Query Runtime Variance
+AU  - James Nurdin
+AU  - Wei Liu
+AU  - Richard Mccreadie
+AU  - Lauritz Thamsen
+PY  - 2026
+T2  - arXiv
+AB  - Data analytics increasingly runs on distributed lakehouse systems, where platform operators must optimise monetary, resource, and environmental costs. Query Performance Prediction (QPP) helps to balance these costs and supports workload management techniques, such as adaptive resource scaling and low-carbon scheduling. However, runtimes in lakehouses can vary substantially, and the impact of runtime variance on QPP accuracy and workload orchestration has not previously been systematically studied for lakehouse systems. This paper addresses this gap by investigating the runtime variance observed for distributed lakehouse analytical queries and its impact on QPP. First, we quantify the run-to-run variance using Kubernetes deployments across three public clouds and one private cloud, spanning multiple database scales and three analytical benchmarks. Our results demonstrate that repeated executions of the same query can vary in runtime by nearly twofold. Second, we conduct a factor analysis study assessing key sources of this runtime variance such as data locality, co-tenant load, and caching effects. Third, we examine how variance influences state-of-the-art QPP models, revealing that addressing key sources of variance can reduce prediction error up to 80%. Finally, we demonstrate the downstream implications for low-carbon scheduling as an example of a workload management technique that relies on performance prediction, showing that accounting for runtime variance can lead to a significant reduction in carbon costs.
+UR  - http://arxiv.org/abs/2606.03464v1
+ER  - 
+

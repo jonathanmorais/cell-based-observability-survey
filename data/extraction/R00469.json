@@ -1,0 +1,37 @@
+{
+  "id": "R00469",
+  "bib": {
+    "authors": "Rakesh Kumar Kavsari Gopal",
+    "title": "Autonomous Integration Mesh for Resilient, Scalable, and Patient-Centric Healthcare Platforms",
+    "venue": "Journal of Computer Science and Technology Studies (JCSTS), Al-Kindi Center for Research and Development",
+    "year": "2025",
+    "volume_issue_pages": "7(10): 483-503",
+    "doi": "10.32996/jcsts.2025.7.10.48"
+  },
+  "study_type": "technique proposal",
+  "context": "Healthcare integration platform (EHR, telemedicine, pharmacy, lab, radiology, ED, insurance APIs); proposed Self-Healing Healthcare Integration Mesh (SHHIM) built on 'federated service mesh technology' / 'advanced service mesh technology with custom health probes and resilience profiles'; no specific mesh product (Istio, Linkerd, Envoy, Cilium) or Kubernetes deployment of the mesh is named (only Kubeflow as 'Kubernetes-native ML workflows') (p.1, p.5, p.9). Stated scale: up to 2.3 million API transactions daily, 847 healthcare API endpoints, 127 service endpoints for traffic redistribution (p.8-9); validation simulates EHR-Telemedicine-Pharmacy ecosystems across three geographic regions with peak 12,000 simulated active patient encounters (p.13). Other stack named: Apache Kafka, Flink, Redis Streams, Spark/Delta Lake, Airflow, HL7 FHIR R4, Hyperledger Fabric (p.6, p.13).",
+  "strands": ["S-ISO", "S-OBS"],
+  "rq1_signals": "Custom health probes monitoring '23 distinct healthcare-specific metrics, including patient data synchronization latency, clinical decision support system response times, and medication reconciliation completion rates' (p.9); AI triage engine processes 'real-time traffic data from healthcare API endpoints' (irregular traffic patterns, latency spikes, service crashes) using Isolation Forest and HDBSCAN, with behavioral baselines for 'over 200 distinct healthcare service interaction patterns' (p.9); 'over 15.7 million data points per hour from healthcare API traffic' (p.9); 'correlation patterns across multiple system metrics' (p.10); audit trails of every traffic redirection (p.10). Attribution units: healthcare service / API endpoint, service interaction pattern, service priority level (five priority levels; seven traffic priority measures) (p.9-10). No metrics/tracing/eBPF/mesh counter tools named for telemetry collection; no exact data sources described.",
+  "rq2_isolation": "Isolation/containment is described qualitatively as autonomously detecting, isolating and recovering from integration failures and preventing cascade failures (p.1, p.7). Mechanisms: resilience profiles with tiered recovery across five priority levels (p.9); priority-based load balancing and traffic rerouting/auto-mirroring/replay (p.10). Evaluation: 'Systematic fault injection testing' with '47 distinct failure scenarios' incl. network partitions, database timeouts, authentication service failures and cascading degradation, across three regions (p.13). Quantitative claims as printed (no method/derivation given): 94.7% reduction in manual intervention, sub-second failure detection (p.8); 85-94% reduction in manual intervention (p.2); 99.97% data integrity across 847 endpoints (p.9); 96.3% accuracy predicting failures 4.2 minutes ahead, preventing 89% of disruptions (p.9) [91% stated on p.10]; traffic redistribution across 127 endpoints within 1.3 s (p.9); 97.8% accuracy of health checks (p.9); 94.2% anomaly precision (p.9); up to 99.8% availability of critical care systems when capacity is 60% diminished (p.10); traffic spikes up to 340% above baseline handled (p.9). Results section reports only qualitative outcomes ('remarkable downtime reduction', 'minimal latency overhead') (p.15). No blast-radius metric defined.",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR (cost figures are cited for downtime and savings, e.g. '$2.4-$4.2 million annual savings' (p.2), and Apache Spark with Delta Lake is listed as a 'healthcare data lakehouse architecture' (p.6), but no export of telemetry dimensions to a data lake/warehouse for business use is described)",
+  "evaluation": "Claimed multi-region simulation of EHR-Telemedicine-Pharmacy ecosystems across three geographic regions with up to 12,000 simulated concurrent patient encounters, systematic fault injection over 47 failure scenarios, emergency surge, planned maintenance and security incident scenarios (p.13); comparison against 'traditional healthcare integration approaches' described qualitatively (p.15). No baselines, workload generator, tooling, or experimental procedure are specified; patient workflow and pharmacy improvements are explicitly 'projections' derived from architectural analysis and literature benchmarks (p.16).",
+  "key_findings": [
+    "Claims a 94.7% reduction in manual intervention and sub-second failure detection across networks handling up to 2.3 million API transactions daily (p.8).",
+    "Claims ML-based (Isolation Forest, HDBSCAN) failure prediction with 96.3% accuracy 4.2 minutes before failures and 94.2% anomaly precision (p.9).",
+    "Claims priority-based routing sustains up to 99.8% availability of critical care systems under 60% capacity reduction and redistributes traffic across 127 endpoints within 1.3 seconds (p.9-10).",
+    "Results section reports qualitative outcomes only (downtime reduction, minimal latency overhead, no security incidents, full compliance) without figures (p.15); workflow/pharmacy gains are projections (p.16)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "no",
+    "Q4_empirical_evaluation": "partly",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "no",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "Numbers without method (e.g., 94.7%, 96.3%, 99.97%, 47 scenarios) not backed by described experiments or data, and results section gives no figures (p.8-9, p.15); inconsistent figures (89% vs 91% disruptions prevented, p.9 vs p.10; 85-94% vs 94.7% manual intervention reduction, p.2 vs p.8); references unrelated to claims (refs [5] and [7] are vendor blog posts on 'data mesh', cited for service-mesh performance results, p.9, p.15, p.21); references [11]-[14] cited (p.16) but absent from the 10-item reference list, and refs [6] and [10] are duplicates (p.21); corresponding author 'Srikanth Perla' differs from the sole listed author (p.1); no mesh implementation or platform named."
+  }
+}

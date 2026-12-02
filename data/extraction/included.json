@@ -1,0 +1,117 @@
+[
+ {
+  "id": "R00006",
+  "title": "Model Discovery and Graph Simulation: A Lightweight Gateway to Chaos Engineering",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00006 Krasnovsky 2025.pdf"
+ },
+ {
+  "id": "R00008",
+  "title": "ADASCALE: An Adaptive Scaling and Placement Framework for Microservices Under Dynamics",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00008 Chen 2026.pdf"
+ },
+ {
+  "id": "R00021",
+  "title": "iDynamics: A Configurable Emulation Framework for Evaluating Microservice Scheduling Policies under Controllable Cloud-Edge Dynamics",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00021 Chen 2025.pdf"
+ },
+ {
+  "id": "R00044",
+  "title": "Does Runtime Topology Context Improve LLM-Generated Kubernetes Security Patches?",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00044 Shaikh 2026.pdf"
+ },
+ {
+  "id": "R00047",
+  "title": "Can AI Remediate Backend Failures Safely? GuardedAct with Blast-Radius-Aware Sandboxing",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00047 Cai 2026.pdf"
+ },
+ {
+  "id": "R00068",
+  "title": "Enhancing Resilience and Scalability in Travel Booking Systems: A Microservices Approach to Fault Tolerance, Load Balancing, and Service Discovery",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00068 Barua 2024.pdf"
+ },
+ {
+  "id": "R00079",
+  "title": "Design and Implementation of a YAML-Driven Metrics Layer Framework for Standardized KPI Delivery in Microservices",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00079 Anand 2025.pdf"
+ },
+ {
+  "id": "R00124",
+  "title": "Evaluating the effectiveness of open-source solutions for monitoring and load balancing in microservice applications",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00124 Glavchev 2025.pdf"
+ },
+ {
+  "id": "R00197",
+  "title": "AI-Driven Self-Healing System for Real-Time Software Incident Management",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00197 G 2026.pdf"
+ },
+ {
+  "id": "R00227",
+  "title": "Isolation Deployment Protocols for Re-ducing Production Risk in Multi-Datacenter Systems: An Extension of Zhao et al",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00227 Kathari 2026.pdf"
+ },
+ {
+  "id": "R00283",
+  "title": "MICROSERVICES ARCHITECTURE OPTIMIZATION FRAMEWORK: A DYNAMIC SERVICE MESH AND AUTOMATED FAULT MITIGATION PROTOCOL FOR SCALABLE CLOUD SOFTWARE ENGINEERING",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00283 Mohamed 2026.pdf"
+ },
+ {
+  "id": "R00469",
+  "title": "Autonomous Integration Mesh for Resilient, Scalable, and Patient-Centric Healthcare Platforms",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00469 Gopal 2025.pdf"
+ },
+ {
+  "id": "R00630",
+  "title": "Protocol-Aware Chaos Engineering for SWIFT Gpi-Compatible Microservices: A Framework for Five-Nines Cross-Border Payment Resilience",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00630 Nelavala 2026.pdf"
+ },
+ {
+  "id": "R00671",
+  "title": "Package-Centric Fulfillment Orchestration in Live Commerce: An Event-Driven Microservices Architecture",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00671 Yanala 2026.pdf"
+ },
+ {
+  "id": "R00681",
+  "title": "Self-Inflicted Denial of Service (Self-DDoS) in Distributed Systems, Mechanisms and Mitigating Architectural Strategies: When a System \"Attacks\" Itself, An Analysis of Retry Storms, Thundering Herds, and Cascading Failure",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00681 Gelishvili 2026.pdf"
+ },
+ {
+  "id": "R00688",
+  "title": "Microservices Design Patterns for Cloud Architecture",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00688 Shekhar 2024.pdf"
+ },
+ {
+  "id": "R00705",
+  "title": "Resilience Engineering for Critical Banking Integrations: A Layered Framework for Safe Degradation and Fault Localization",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00705 Kalivoshka 2026.pdf"
+ },
+ {
+  "id": "R00752",
+  "title": "DEPENDENCY-AWARE ROOT CAUSE ANALYSIS AND AUTOMATED FAULT RECOVERY FOR CLOUD-NATIVE MICROSERVICES",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00752 Zhou 2022.pdf"
+ },
+ {
+  "id": "R00767",
+  "title": "Method-Level Performance Instrumentation for Production Java Microservices",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00767 Patel 2026.pdf"
+ },
+ {
+  "id": "R00809",
+  "title": "Retry Amplification in Distributed Systems: A Systematic Analysis of Retry Policies and Their Role in Cascading Failures",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00809 Mehan 2026.pdf"
+ },
+ {
+  "id": "R00811",
+  "title": "Quantifying Chaos Engineering Effectiveness In Event-Driven Microservices",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00811 Adapa 2025.pdf"
+ },
+ {
+  "id": "R00842",
+  "title": "Circuit Breaker Pattern in Modern Distributed Systems: Implementation, Monitoring, and Best Practices",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00842 Ganesan 2026.pdf"
+ },
+ {
+  "id": "R00852",
+  "title": "Service Failure Detection in Distributed Microservice Platforms",
+  "pdf": "/home/john/papers/fulltext_pdfs/R00852 Tariq 2026.pdf"
+ }
+]

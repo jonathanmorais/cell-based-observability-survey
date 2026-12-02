@@ -1,0 +1,100 @@
+{
+ "tool": "sr-screener 1.0.0",
+ "files": [
+  {
+   "file": "arxiv_S1_mesh_observability.ris",
+   "format": "ris",
+   "records": 42,
+   "databases": {
+    "arXiv": 42
+   }
+  },
+  {
+   "file": "arxiv_S2_isolation_cloud.ris",
+   "format": "ris",
+   "records": 12,
+   "databases": {
+    "arXiv": 12
+   }
+  },
+  {
+   "file": "arxiv_S3_cardinality.ris",
+   "format": "ris",
+   "records": 5,
+   "databases": {
+    "arXiv": 5
+   }
+  },
+  {
+   "file": "arxiv_S4_failure_propagation.ris",
+   "format": "ris",
+   "records": 16,
+   "databases": {
+    "arXiv": 16
+   }
+  },
+  {
+   "file": "arxiv_S5_telemetry_datalake_business.ris",
+   "format": "ris",
+   "records": 5,
+   "databases": {
+    "arXiv": 5
+   }
+  },
+  {
+   "file": "semanticscholar_S1_mesh_observability.ris",
+   "format": "ris",
+   "records": 528,
+   "databases": {
+    "Semantic Scholar": 528
+   }
+  },
+  {
+   "file": "semanticscholar_S2_isolation_cloud.ris",
+   "format": "ris",
+   "records": 205,
+   "databases": {
+    "Semantic Scholar": 205
+   }
+  },
+  {
+   "file": "semanticscholar_S3_cardinality.ris",
+   "format": "ris",
+   "records": 51,
+   "databases": {
+    "Semantic Scholar": 51
+   }
+  },
+  {
+   "file": "semanticscholar_S4_failure_propagation.ris",
+   "format": "ris",
+   "records": 113,
+   "databases": {
+    "Semantic Scholar": 113
+   }
+  },
+  {
+   "file": "semanticscholar_S5_telemetry_datalake_business.ris",
+   "format": "ris",
+   "records": 90,
+   "databases": {
+    "Semantic Scholar": 90
+   }
+  }
+ ],
+ "by_database": {
+  "arXiv": 80,
+  "Semantic Scholar": 987
+ },
+ "raw_total": 1067,
+ "unique_total": 975,
+ "duplicates_removed": 92,
+ "no_abstract": 73,
+ "overlap": {
+  "Semantic Scholar + arXiv": 54,
+  "arXiv": 23,
+  "Semantic Scholar": 898
+ },
+ "batches": 20,
+ "max_record_lines": 74
+}

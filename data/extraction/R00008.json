@@ -1,0 +1,37 @@
+{
+  "id": "R00008",
+  "bib": {
+    "authors": "Ming Chen, Muhammed Tawfiqul Islam, Maria Rodriguez Read, Rajkumar Buyya",
+    "title": "ADASCALE: An Adaptive Scaling and Placement Framework for Microservices Under Dynamics",
+    "venue": "NR (no venue printed in the PDF; PDF metadata Creator field reads 'arXiv GenPDF')",
+    "year": "NR (no date printed; the file name says 2026; latest reference is dated Jan. 2026, p.11)",
+    "volume_issue_pages": "NR",
+    "doi": "NR"
+  },
+  "study_type": "technique proposal",
+  "context": "Kubernetes-based cloud-edge testbed of 16 VMs: 1 control-plane node (32 AMD x86_64 cores, 32GiB RAM, 16Gbps) and 15 worker nodes (8 EPYC cores, 32GiB RAM, 16Gbps each). Ubuntu 22.04.2, Linux 5.15.0, Kubernetes v1.27.4 (10 nodes) / v1.28.4 (5 nodes), Calico v3.26.1 CNI, Istio v1.20.3 service mesh, CRI-O runtime. The VMs run in a university research cloud with about 0.21ms baseline RTT, and cross-node delays are injected programmatically (inspired by TraDE). Benchmark: DeathStarBench Social Network (27 microservices; 3 root operations: compose-post, read-home-timeline, read-user-timeline), load generated with wrk2 (p.8).",
+  "strands": ["S-OBS"],
+  "rq1_signals": "Signals: distributed traces from Jaeger spans, used to rebuild call-graph structure and E2E latency samples; edge-local service time is the mean child-span duration (p.3, p.6-7). Byte rate per edge comes from service-mesh traffic counters (Istio) (p.3, p.8). Per-service metrics: p50/p90/p95 latencies and error rates; CPU and memory usage (p.6-7). Prometheus CPU usage and per-replica throughput metrics are used to estimate per-replica capacity (p.5, footnote 1). Inter-node latency matrix L(t) is measured by distributed agents with ICMP probes at a configurable interval (p.4). Cluster state: node capacities and the replica-to-node assignment matrix A(t) (p.6-7). Attribution units: the directed service-pair edge e=(u->v), annotated with communication mode (HTTP/gRPC/MQ/DB/MC), callee interface (HTTP path, gRPC method, DB collection/op), call rate, mean service time and byte rate (Eq. 1, p.3); the service (R_in, R_out, W_in, B_in, CPU demand; p.3-4); the root request class/operation (p.3, p.7); replicas (Pods) per node (p.3); node pairs (p.4). Implementation: a service_edge_demand module produces the edges_demand and services_demand tables (p.4). Tools: Jaeger, Prometheus, Istio (p.3, p.5, p.8).",
+  "rq2_isolation": "NR (the paper models how cross-node delay and callee-side queueing add up along call-graph paths into E2E latency (Eq. 3-4, p.4), but it does not define or measure isolation, containment, failure propagation or blast radius; no fault injection, only injected cross-node delays (p.8))",
+  "rq3_cardinality": "Sampling: probabilistic trace sampling (example 0.1 for 10%). Per-edge call rates are debiased by rescaling with 1/rho_sample, assuming roughly uniform sampling (p.3). Aggregation: edge statistics are computed over a time window W_t and summed per service into demand tables (edges_demand, services_demand) (p.3-4, p.7). Metrics come from Prometheus (p.5, footnote 1). Cardinality management and storage back-end (TSDB vs columnar/OLAP) are not discussed (NR).",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR",
+  "evaluation": "Prototype on a 16-VM Kubernetes/Istio cloud-edge testbed with injected, periodically refreshed cross-node delays (p.8). (1) Per-root-operation load tests with rising QPS to find kneepoint QPS used as SLO targets (p.8-9, Fig. 4). (2) Snapshot of edge and service demand tables under a 5-minute sustained mixed workload (root request proportions 1:3:6), with Jaeger traces and Prometheus traffic (p.8-9, Tables I-II). (3) Comparison of normalized average response time and throughput (requests/s) against Kubernetes HPA and NetMARKS-Scale (adapted from NetMARKS) across varying QPS and root operations, using wrk2 on DeathStarBench Social Network (p.9-11, Figs. 5-6).",
+  "key_findings": [
+    "Kneepoint QPS for the three root operations is about 400, 1300 and 400 (p.8).",
+    "The trace-derived probabilities that root requests use the entry edges (S0->S1, S0->S2, S0->S3) are 0.106, 0.311 and 0.567, close to the 1:3:6 workload mix; derived in/out-degrees match the Social Network call graph (p.9).",
+    "Compared with NetMARKS-Scale, ADASCALE achieves up to 1.56x (compose-post), 1.93x (read-home-timeline) and 1.34x (read-user-timeline) lower average response time while meeting SLO targets (p.10).",
+    "Compared with NetMARKS-Scale, ADASCALE achieves up to 2.16x (compose-post), 1.32x (read-home-timeline) and 1.36x (read-user-timeline) higher throughput (p.10)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "yes",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "yes",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "Injected delay magnitudes, number of runs, variance, and the scaling parameters (K, thresholds, alpha) are not reported (p.8-10). Gains over Kubernetes HPA are not quantified in the text (p.9-10). Throughput is defined as 'total quantity of transmitted data, including protocol overhead and retransmissions' but measured in requests/second (p.10). In Table I the r_per-req values are exactly 10x p_e (e.g., 0.106 -> 1.063), which conflicts with the stated definition of conditional repeat invocations (p.3, p.9). A related-work claim ('Yi Hu et al. investigate the dynamic service mesh orchestration') has no citation attached (p.10). No venue or date is printed, and the PDF metadata indicates an arXiv-generated PDF."
+  }
+}

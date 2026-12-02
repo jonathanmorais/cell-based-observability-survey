@@ -1,0 +1,269 @@
+[
+ {
+  "title": "Implementing Cell-Based Architecture in Kubernetes for Scalable E-Commerce Solutions on AWS",
+  "year": 2024,
+  "venue": "International journal of scientific and research publications",
+  "ids": {
+   "DOI": "10.29322/ijsrp.14.11.2024.p15523",
+   "CorpusId": 274940107
+  },
+  "authors": [
+   "Vikram Mohanagandhi",
+   "Geerthana Ramalingam"
+  ],
+  "abstract": "- This journal on Cell-Based Architecture in Kubernetes explores the implementation of a modular, resilient architectural design using Kubernetes as a foundation for scalability and fault tolerance. It delves into the principles of cell-based architecture, which segments applications into independent, domain-specific cells, each encapsulating its own microservices, databases, and dependencies. The approach enables enterprises to build systems that are not only scalable but also resilient and agile in responding to change. By leveraging Kubernetes, this architecture achieves a powerful synergy: Kubernetes handles the orchestration of containers within each cell, allowing for efficient scaling, seamless updates, and robust failure recovery across distributed systems. Using an e-commerce example, this article provides a practical guide on setting up distinct cells for functions such as user",
+  "q": [
+   "C1"
+  ],
+  "src": "S2",
+  "seen_before": true,
+  "idx": 1,
+  "why": "cell on Kubernetes/AWS (e-commerce)"
+ },
+ {
+  "title": "Cellular Architecture for Financial Fault-Tolerance: Engineering Highly-Isolated, High-Availability Tax Calculation Cells",
+  "year": 2026,
+  "venue": "International Journal of Computational and Experimental Science and Engineering",
+  "ids": {
+   "DOI": "10.22399/ijcesen.5158",
+   "CorpusId": 287818180
+  },
+  "authors": [
+   "Abdul Basit Iqbal"
+  ],
+  "abstract": "Horizontally scaled distributed systems carry an inherent vulnerability: when stateful dependencies are shared across services, a single bottleneck propagates failures outward until the entire execution path degrades. Financial environments operating at transaction scale cannot absorb this propagation pattern, as database saturation and regional disruptions translate directly into revenue loss and exposure to regulatory penalties. A cellular architecture addresses this vulnerability by partitioning global workloads into autonomous units that each maintain their own state boundaries, severing the chain reaction before it begins. Removing the database from the critical execution path eliminates the synchronous dependency that historically made checkout pipelines fragile under load. Pre-computed state injection combined with a state-machine-driven orchestration layer keeps business logic in",
+  "q": [
+   "C1",
+   "C2"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 5,
+  "why": "cellular architecture, financial fault tolerance"
+ },
+ {
+  "title": "Building Scalable Enterprise Serverless Applications with Cell-Based Architectures on AWS",
+  "year": 2025,
+  "venue": "World Journal of Advanced Engineering Technology and Sciences",
+  "ids": {
+   "DOI": "10.30574/wjaets.2025.15.3.0997",
+   "CorpusId": 279348897
+  },
+  "authors": [
+   "Muthuraj Ramalinga Kumar"
+  ],
+  "abstract": "This article explores the implementation of cell-based architectures for building scalable enterprise serverless applications on AWS. It examines how organizations can effectively balance the benefits of serverless computing with the strict isolation requirements of enterprise B2B environments. The article provides a detailed examination of serverless computing foundations before introducing cell-based architecture as a sophisticated solution for multi-tenant isolation. It details the technical implementation on AWS, focusing on key services like API Gateway, Lambda, DynamoDB, and AWS KMS that enable secure tenant separation. Operational considerations for scaling such architectures are discussed, including monitoring strategies, resource optimization, and cost management approaches. Finally, the article addresses security governance and compliance aspects essential for regulated industr",
+  "q": [
+   "C1"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 9,
+  "why": "cells for serverless on AWS"
+ },
+ {
+  "title": "Cell-Based Architecture for Solving Data Integrity in Microservices",
+  "year": 2026,
+  "venue": "SoutheastCon",
+  "ids": {
+   "DOI": "10.1109/SoutheastCon63549.2026.11476409",
+   "CorpusId": 287652380
+  },
+  "authors": [
+   "Supriya Lal"
+  ],
+  "abstract": "Cell-based architecture is gaining traction as a solution to challenges such as fault tolerance, scalability, latency, and organizational alignment. This paper explores how sharing databases between microservices within a cell can reduce data integrity issues associated with distributed transactions and introduces strategies to manage the operational challenges of this approach.",
+  "q": [
+   "C1"
+  ],
+  "src": "S2",
+  "seen_before": true,
+  "idx": 35,
+  "why": "shared DB within a cell, data integrity"
+ },
+ {
+  "title": "Scaling Infrastructure for Billions: Lessons from Okta\u2019s Identity Cloud",
+  "year": 2025,
+  "venue": "Global Business &amp; Economics Journal",
+  "ids": {
+   "DOI": "10.70924/f83n6wqz/kxu6ne2c",
+   "CorpusId": 280594493
+  },
+  "authors": [
+   "Varun Kumar Mukka"
+  ],
+  "abstract": "As digital identity becomes foundational to enterprise and public-sector security, platforms like Okta\u2019s Identity Cloud must operate at global scale with near-perfect reliability. This article explores the architectural strategies, resilience mechanisms, and operational practices that have enabled Okta to support billions of authentications monthly while maintaining a 99.99% uptime commitment. Central to this success is a stateless, multi-tenant, cell-based architecture designed for horizontal scalability and fault isolation. The article highlights the use of chaos engineering, machine learning, and automation to proactively manage complexity and enhance reliability. Drawing from real-world implementations and measurable outcomes\u2014such as zero planned downtime, high deployment velocity, and anomaly detection via ML\u2014the paper offers actionable insights for engineering leaders, SRE teams, a",
+  "q": [
+   "C1",
+   "C3"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 43,
+  "why": "Okta cells (secondary account)"
+ },
+ {
+  "title": "Stable and Fault-Tolerant Decentralized Traffic Engineering",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "ids": {
+   "DBLP": "journals/corr/abs-2510-11937",
+   "ArXiv": "2510.11937",
+   "DOI": "10.48550/arXiv.2510.11937",
+   "CorpusId": 282065151
+  },
+  "authors": [
+   "Arjun Devraj",
+   "Umesh Krishnaswamy",
+   "Ying Zhang",
+   "Karuna Grewal",
+   "Justin Hsu",
+   "\u00c9. Tardos"
+  ],
+  "abstract": "Cloud providers have recently decentralized their wide-area network traffic engineering (TE) systems to contain the impact of TE controller failures. In the decentralized design, a controller fault only impacts its slice of the network, limiting the blast radius to a fraction of the network. However, we find that autonomous slice controllers can arrive at divergent traffic allocations that overload links by 30% beyond their capacity. We present Symphony, a decentralized TE system that addresses the challenge of divergence-induced congestion while preserving the fault-isolation benefits of decentralization. By augmenting TE objectives with quadratic regularization, Symphony makes traffic allocations robust to demand perturbations, ensuring TE controllers naturally converge to compatible allocations without coordination. In parallel, Symphony's randomized slicing algorithm partitions the n",
+  "q": [
+   "C2",
+   "C3"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 73,
+  "why": "decentralised TE: controller slices bound blast radius"
+ },
+ {
+  "title": "Canal Mesh: A Cloud-Scale Sidecar-Free Multi-Tenant Service Mesh Architecture",
+  "year": 2024,
+  "venue": "Conference on Applications, Technologies, Architectures, and Protocols for Computer Communication",
+  "ids": {
+   "DBLP": "conf/sigcomm/SongSL0ZLZWWGLF24",
+   "DOI": "10.1145/3651890.3672221",
+   "CorpusId": 271601654
+  },
+  "authors": [
+   "En-Ge Song",
+   "Yang Song",
+   "Chengyu Lu",
+   "Tian Pan",
+   "Shao-Kai Zhang",
+   "Jian-Yuan Lu"
+  ],
+  "abstract": "In recent years, service mesh frameworks have gained significant popularity in building microservice-based applications. A key component of these frameworks is a proxy in each K8s pod, named sidecar, which handles inter-pod traffic. Our empirical measurement reveals that such per-pod sidecars cause numerous problems, including intrusion into the user pod, excessive resource occupation, significant overhead in managing many sidecars, and performance degradation caused by passing traffic through the sidecar. In this paper, we introduce Canal Mesh, a cloud-scale sidecar-free multi-tenant service mesh architecture. Canal decouples service mesh functions from the user cluster and deploys a centralized mesh gateway in the public cloud to handle these functions, thus reducing user intrusion and orchestration overhead. Through service consolidation and multi-tenancy, the infra costs of service m",
+  "q": [
+   "C2"
+  ],
+  "src": "S2",
+  "seen_before": true,
+  "idx": 84,
+  "why": "Canal Mesh multi-tenant mesh (SIGCOMM 2024)"
+ },
+ {
+  "title": "Failure Isolation And Blast Radius Control In Large-Scale Distributed Systems",
+  "year": 2026,
+  "venue": "International journal of advances in signal and image sciences",
+  "ids": {
+   "DOI": "10.29284/mkwrh621",
+   "CorpusId": 287496321
+  },
+  "authors": [
+   "Sathwik Rao Sirikonda",
+   "S. Bhat",
+   "Rishabh Jain",
+   "Vikas Katoch"
+  ],
+  "abstract": "",
+  "q": [
+   "C2"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 128,
+  "why": "failure isolation and blast radius control (no abstract)"
+ },
+ {
+  "title": "Failure Domain Isolation in Hybrid Cloud Networks: Designing Blast Radius Containment Across SD-WAN and Cloud-Native Constructs",
+  "year": 2026,
+  "venue": "2026 International Conference on Computational Modelling, Simulation and Optimization (ICCMSO)",
+  "ids": {
+   "DOI": "10.23919/iccmsocps00092.2026.00027",
+   "CorpusId": 290972030
+  },
+  "authors": [
+   "Sai Raghu Ram Gummadidala"
+  ],
+  "abstract": "",
+  "q": [
+   "C2"
+  ],
+  "src": "S2",
+  "seen_before": true,
+  "idx": 162,
+  "why": "failure-domain isolation, hybrid cloud (no abstract)"
+ },
+ {
+  "title": "Implementing Decentralized Per-Partition Automatic Failover in Azure Cosmos DB",
+  "year": 2025,
+  "venue": "arXiv.org",
+  "ids": {
+   "ArXiv": "2505.14900",
+   "DBLP": "journals/corr/abs-2505-14900",
+   "DOI": "10.48550/arXiv.2505.14900",
+   "CorpusId": 278782077
+  },
+  "authors": [
+   "Josh Rowe",
+   "Mikael Horal",
+   "Hari Sudan Sundar",
+   "M. Arumugam",
+   "Burak K\u00f6se",
+   "Sravani Mitra Palivela"
+  ],
+  "abstract": "Azure Cosmos DB is a cloud-native distributed database, operating at a massive scale, powering Microsoft Cloud. Think 10s of millions of database partitions (replica-sets), 100+ PBs of data under management, 20M+ vCores. Failovers are an integral part of distributed databases to provide data availability during outages (partial or full regional outages). While failovers within a replica-set within a single region are well understood and commonly exercised, geo failovers in databases across regions are not as common and usually left as a disaster recovery scenario. An upcoming release of Azure Cosmos DB introduces a fine grained (partition-level) automatic failover solution for geo failovers that minimizes the Recovery Time Objective (RTO) and honors customer-chosen consistency level and Recovery Point Objective (RPO) at any scale. This is achieved thanks to a decentralized architecture w",
+  "q": [
+   "C3"
+  ],
+  "src": "S2",
+  "seen_before": true,
+  "idx": 183,
+  "why": "Cosmos DB per-partition failover"
+ },
+ {
+  "title": "Engineering highly available distributed systems under extreme bursty workloads: mechanisms, drill paradigms, and real-time decisions",
+  "year": 2026,
+  "venue": "International Conference on Communication, Sensing and Intelligent Computing",
+  "ids": {
+   "DOI": "10.1117/12.3135749",
+   "CorpusId": 295600868
+  },
+  "authors": [
+   "Gang Chen"
+  ],
+  "abstract": "When interactions are synchronous (triggered by a broadcast), they can produce burst workloads that are not necessarily what is assumed in traditional flash-crowd handling and reactive auto-scaling. This paper explores the ability of a highly available distributed system to maintain basic transaction stability when it faces near simultaneous surges of requests as is the case in the Gala red-envelope system. The architecture proposed is a combination of client-side resource pre-loading, multi-stage traffic funnel, cell-based isolation and queuing-theory-based capacity provisioning, deterministic graceful degradation, and observability-based incident response. Using full-link stress testing and chaos rehearsals, admission thresholds, degradation states and recovery boundaries are calibrated. The results of the desensitized rehearsal show that progressive traffic shaping and bucket isolatio",
+  "q": [
+   "C1"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 33,
+  "why": "bursty workloads, isolation mechanisms"
+ },
+ {
+  "title": "Designing Strongly Consistent Metadata Systems for Cloud-Native Distributed Platforms",
+  "year": 2026,
+  "venue": "International journal of computer information systems and industrial management applications",
+  "ids": {
+   "DOI": "10.70917/ijcisim-2026-5705",
+   "CorpusId": 292305707
+  },
+  "authors": [
+   "Prateek Jindal"
+  ],
+  "abstract": "Distributed metadata systems have become a defining constraint on the scalability and reliability of cloud-native platforms. As deployments span thousands of nodes and multiple geographic regions, metadata \u2014 governing resource ownership, partition assignment, service discovery, and operational orchestration \u2014 has emerged as a more consequential failure domain than user-facing data storage in many large-scale environments. Research on distributed consensus and replication is well developed, yet practitioner-level synthesis covering metadata architecture specifically remains limited. This paper examines four architectural approaches to strongly consistent distributed metadata systems: consensus-based replication, state-machine replication, shared-log architectures, and metadata partitioning. Each pattern is analyzed against consistency guarantees, scalability ceiling, fault recovery charac",
+  "q": [
+   "C3"
+  ],
+  "src": "S2",
+  "seen_before": false,
+  "idx": 181,
+  "why": "metadata as failure domain"
+ }
+]

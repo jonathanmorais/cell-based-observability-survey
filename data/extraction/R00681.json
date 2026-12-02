@@ -1,0 +1,37 @@
+{
+  "id": "R00681",
+  "bib": {
+    "authors": "Tengo Gelishvili; Giorgi Kuchava; Teimuraz Sturua",
+    "title": "Self-Inflicted Denial of Service (Self-DDoS) in Distributed Systems, Mechanisms and Mitigating Architectural Strategies: When a System \"Attacks\" Itself, An Analysis of Retry Storms, Thundering Herds, and Cascading Failure",
+    "venue": "Computational and Applied Science",
+    "year": "2026",
+    "volume_issue_pages": "Volume 1, Issue 2, pp. 141-148",
+    "doi": "10.68218/2ddp5705"
+  },
+  "study_type": "conceptual framework",
+  "context": "Conceptual analysis of five self-inflicted load-amplification mechanisms (retry storm, thundering herd, cascading failure, autoscaling feedback loop, cache stampede) in distributed/microservice systems (p.1, p.3-6), plus a small illustrative experiment on a three-node Kubernetes 1.28 test cluster hosting a downstream \"order\" service behind a simulated gateway, with LitmusChaos fault injection and twenty synthetic client workers (p.3). No service mesh (Istio, Linkerd, Envoy, Cilium) is mentioned.",
+  "strands": ["S-ISO"],
+  "rq1_signals": "Only two measurements in the experiment: requests per second reaching the downstream service and the 95th-percentile client-observed latency, recorded for the fault window and a 30-second recovery window (p.3). Attribution unit: the downstream service. The paper does not name any telemetry tool, data source, mesh counters, traces or eBPF; NR beyond this.",
+  "rq2_isolation": "Propagation is described qualitatively: in cascading failure a slow or failing component that is \"not properly isolated\" propagates upward through a \"ripple effect\" (wait queues grow, thread pools are exhausted, the request chain stalls), while properly isolated services keep operating normally (p.4, Fig. 2). Containment patterns: circuit breaker (opens after a defined error threshold) and bulkhead (isolates thread/connection pools per service) (p.5); Table 2 maps mitigations to mechanisms (p.6). Isolation/blast radius is not defined as a metric or measured. The only measurement concerns a retry storm under LitmusChaos pod-network-latency fault injection (400 ms added latency, 60 s), comparing a fixed 1 s retry interval with exponential backoff with jitter (base 200 ms, factor 2, +/-50 ms jitter, cap 4 s) (p.3). Reported result: the fixed interval gave request-rate peaks of \"approximately 3.1x the steady-state baseline\" at each one-second boundary, while jittered backoff kept peak load \"within roughly 1.4x of baseline\" (p.3). No p95 latency values are reported (p.3).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR",
+  "evaluation": "Structured review of production-incident patterns from the reliability-engineering literature [1-6], plus one small controlled fault-injection experiment that the authors say is meant \"to illustrate, rather than exhaustively validate\" the retry-storm mechanism and is \"not presented as a statistically powered study\" (p.3). Workload: 20 synthetic client workers sending requests through a gateway to a downstream service on a 3-node Kubernetes 1.28 cluster; LitmusChaos pod-network-latency fault (400 ms, 60 s); two retry policies compared (p.3). The other four mechanisms are supported only by architectural reasoning and prior literature, not by original experimental data (p.6-7).",
+  "key_findings": [
+    "In the fault-injection experiment, fixed-interval retries produced request-rate peaks of about 3.1x the steady-state baseline at each one-second boundary, while exponential backoff with jitter kept peaks within about 1.4x of baseline (p.3).",
+    "Cascading failure spreads upward through queue growth and thread-pool exhaustion unless components are isolated. Circuit breakers and bulkheads (per-service resource pools) stop one pool's exhaustion from blocking the others (p.4-5).",
+    "The mitigations (backoff with jitter, circuit breaker, bulkhead, rate limiting, load shedding, request coalescing, autoscaler stabilization window) are presented as complementary layers of defense, each mapped to the mechanisms it counters (p.6-7).",
+    "The authors limit their claims: only one mechanism was tested, under one fault type, on a small cluster. Testing the other four mechanisms and their interaction effects is left as future work (p.6-7)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "partly",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "yes",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "Experimental numbers (3.1x, 1.4x) are approximate, come from no table or figure of measured data, and have no repetitions or variance reported. p95 latency is said to be recorded but no values are given (p.3). Reference [1], cited for a general claim about defense strategy, is the first author's own Georgian-language thesis on chaos engineering for cybersecurity vulnerabilities (p.2, p.7). Some keywords (Botnet, Web Application Firewall, Chaos Monkey, Chaos Mesh) do not match the paper's actual focus (p.1). Reference [7] (LitmusChaos docs) is not cited in the text (p.8). The figures are schematic diagrams, not data (p.4-5)."
+  }
+}

@@ -1,0 +1,658 @@
+TY  - JOUR
+TI  - Collecting and analyzing smartphone sensor data for health
+AU  - Justin A. Drake
+AU  - K. Schulz
+AU  - R. Bukowski
+AU  - K. Gaither
+PY  - 2021
+T2  - Practice and Experience in Advanced Research Computing
+AB  - Evidence suggests that signatures of health and disease, or digital biomarkers, exist within the heterogeneous, temporally-dense data gathered from smartphone sensors and wearable devices that can be leveraged for medical applications. Modern smartphones contain a collection of energy-efficient sensors capable of capturing the device’s movement, orientation, and location as well characteristics of its external environment (e.g. ambient temperature, sound, pressure). When paired with peripheral wearable devices like smart watches, smartphones can also facilitate the collection/aggregation of important vital signs like heart rate and oxygen saturation. Here we discuss our recent experiences with deploying an open-source, cloud-native framework to monitor and collect smartphone sensor data from a cohort of pregnant women over a period of one year. We highlight two open-source integrations into the pipeline we found particularly useful: 1) a dashboard–built with Grafana and backed by Graphite–to monitor and manage production server loads and data collection metrics across the study cohort and 2) a back-end storage solution with InfluxDB, a multi-tenant time series database and data exploration ecosystem, to support biomarker discovery efforts of a multidisciplinary research team.
+DO  - 10.1145/3437359.3465599
+UR  - https://www.semanticscholar.org/paper/05765041412c8d3336ad0c3aaa7e4d39cf2c7b8f
+ER  - 
+
+TY  - CONF
+TI  - Observability in Large-Scale Multi-Agent Ecosystems: Coordination, Emergence, and Failure Modes
+AU  - Kailash Thiyagarajan
+AU  - Chirag Agrawal
+AU  - Udaya Veeramreddygari
+PY  - 2026
+T2  - International Conference on Applied Informatics and Communication
+AB  - Large scale multi-agent systems like autonomous vehicle fleets, smart grids etc. adds an extra whoop in system complexity. But beneath that something that is sort of I think decentralized and adaptive in their character, you don’t see very well; we get emergent behavior where it’s unpredictable, we have catastrophic non-linear failure modes. Conventional monitoring can merely ensure the completeness of individual components, and cannot show the general SCADA running status. We propose a new methodology, the Emergent State Observability Framework (ESOF), to support investigation of internal dynamics in complex systems. We pay more attention to the three corners: agent coordination strategy, emergent pattern detection and cascading failure analysis. TheMAS-441 data set was produced with a custom path on Evosim simulation framework in which 441 independents random runs of up to 50k agents were executed. The output was scraped into a Prometheus time series database for analysis. We Find -Together, our findings demonstrate that ESOF can uncover coordination `sweet spots' that it can act as a 'canary in the coal-mine' for emerging bottlenecks and chart the monotonic spreading of cascading failures paving the way towards a new management paradigm for complex AB systems.
+DO  - 10.1109/ICAIC67076.2026.11395863
+UR  - https://www.semanticscholar.org/paper/08137dd202326014ab7647c31bae624a22aae2cd
+ER  - 
+
+TY  - CONF
+TI  - Design of a Context-Aware Decision Support System for Smart Greenhouse Using IoT and MCP
+AU  - Muhammad Bintang Ramadhan
+AU  - H. Fakhrurroja
+AU  - S. Suakanto
+AU  - Harry Bangkit
+PY  - 2026
+T2  - 2026 2nd International Conference on Smart Mechatronics (ICSMech)
+AB  - Smart greenhouse systems are widely used to improve environmental monitoring and control in precision agriculture. However, many existing solutions rely solely on real-time sensor data and fail to incorporate broader context—such as historical trends, cultivation preferences, and disease records—leading to suboptimal decisions. This study proposes a context-aware decision support system for smart greenhouses using the Internet of Things (IoT) and Model Context Protocol (MCP). The system integrates heterogeneous data sources—real-time telemetry, historical time-series data, weather forecast, cultivation knowledge, and disease logs—into a unified context layer. MCP serves as a standardized interface that decouples context retrieval from the reasoning layer. The architecture follows an event-driven microservices design: IoT devices communicate via MQTT, data is stored in a time-series database, and context is dynamically accessed through MCP servers. A hybrid intelligence approach incorporates rule-based fuzzy logic for environmental control with a large language model (LLM) for context-aware insights. Experimental evaluation on Cattleya orchids shows that multi-source context improves the relevance and adaptability of recommendations compared to sensor-only approaches, enhancing decision support in smart greenhouse systems.
+DO  - 10.1109/ICSMech69390.2026.11647116
+UR  - https://www.semanticscholar.org/paper/0cd349fc43926880cfa502967121547b47f4f4ad
+ER  - 
+
+TY  - GEN
+TI  - LLM-Driven Observability for Private 5G Networks: A Modular Platform for Industrial Environments
+AU  - M. C. Patricio
+AU  - Luis Kilmer
+AU  - Vitor Z. Pamplona
+AU  - R. L. da Silva
+AU  - M. C. Dias
+AU  - R. Gomes
+PY  - 2026
+T2  - Brazilian Symposium on Computer Networks and Distributed Systems
+AB  - Private 5G networks in industrial environments demand low-latency, trustworthy observability of standardized Key Performance Indicators (KPIs), such as those defined in ETSI TS 128 554. However, existing literature rarely addresses the unified integration of on-premises telemetry pipelines with natural-language analytics and the systematic validation of LLM-generated SQL against complex observability schemas. This paper proposes an on-premises observability architecture that orchestrates the ingestion of ETSI/3GPP-aligned KPIs from an Open5GS/OpenAirInterface testbed into a time-series database via a scalable Prometheus–Telegraf–Kafka pipeline. Furthermore, we introduce the Onion Validation framework, a multi-layer inference protocol that enforces intent classification, schema grounding, syntactic correctness, execution-plan conformance, and result-level verification with full auditability. An experimental evaluation was conducted using five 8-bit quantized Large Language Models (2B–8B parameters) processed against 130 domain-specific queries, comparing unified versus partitioned execution architectures. The empirical results reveal a maximum functional correctness of 27.7% in Answerable queries, highlighting the strictness of the validation protocol. The findings demonstrate that while current edge-deployed quantized models exhibit reasoning limitations, the proposed layered validation mechanism is essential to mitigate operational risks, thereby delineating the critical trade-off between on-premises data sovereignty and the semantic accuracy of automated analytics.
+DO  - 10.5753/sbrc.2026.19885
+UR  - https://www.semanticscholar.org/paper/1a30533c3c3bc0aa5ae5104eab49696d2d50b37b
+ER  - 
+
+TY  - CONF
+TI  - FMEA variables of software failure risks based on journals and metrics
+AU  - Denis Valyayev
+AU  - A. Mukasheva
+AU  - D. Yedilkhan
+AU  - Bolshibayeva Aigerim
+AU  - D. Mukhammejanova
+PY  - 2024
+T2  - 2024 IEEE 4th International Conference on Smart Information Systems and Technologies (SIST)
+AB  - The paper describes the joint application of text comparison model, time series anomaly detection and failure modes and effects analysis (FMEA) to calculate 3 software failure risk scores. The aim of the research is to develop and verify the software failure risk assessment model. The objectives are model development and experimentation. The study allows examining commonly used models from the perspective of their joint application in risk assessments.The study is based on a data set that contains: a list of 24-hour application execution log records with timestamps, severity levels and messages obtained from the Loki log database, a time series for the same period extracted from the Prometheus time series database. To create an initial dataset the test application has been developed which simulates RAM spikes with an error level entry added to the log. The experiment was performed using Kotlin and R languages. The study used Apache Commons Text package to perform text comparison. Time series is passed to the R runtime using the forecast library, a model is formed to detect anomalies and predict "normal" values at outlier points. Thus, a list of points on the time series with anomalous values is obtained and they are associated with log records. As a result of the experiment, a time series graph was obtained with the identified anomalous values and with "normal" values at these points.The final result presents 2 errors: experimental and non-experimental. The experimental error was rated occurrence of 1, detection of 1, severity of 3 and a final rating of 3. The non-experimental error was rated occurrence of 1, detection of 1, severity of 0 and a final rating of 0. It follows that the experimental error was rated non-zero and the non-experimental error was rated as "noise".
+DO  - 10.1109/SIST61555.2024.10629469
+UR  - https://www.semanticscholar.org/paper/1e826c18e3b5de6cbaec9cd6990f5c4fe2354f32
+ER  - 
+
+TY  - JOUR
+TI  - Method-Level Performance Instrumentation for Production Java Microservices
+AU  - T. Patel
+PY  - 2026
+T2  - International Journal of Computational and Experimental Science and Engineering
+AB  - For production Java microservices, there is an observability gap in tracking infrastructure cost down to the method level of a source code change. Existing Java profilers either have low overhead sampling with short retention for unqueryable flame graph formats or rich events with high overhead that must be manually enabled during production. Neither approach supports automated regression detection workflows that fast-moving engineering teams need. A runtime instrumentation architecture supports (1) configuration-driven bytecode instrumentation, (2) adaptive per-method sampling that calibrates how much telemetry is collected from each application method based on how many times that method is called per second, (3) fail-open streaming telemetry that separates telemetry transport from application execution, and (4) SQL-driven automated regression detection over a columnar data warehouse with extended retention. It provides cost and latency telemetry at the method call level with low overhead, a structured queryable system, and long-term storage. It can automatically detect performance regressions, attribute costs per method, and provide systematic performance governance, without requiring source-level modification or manual profiling of the code under assessment.
+DO  - 10.22399/ijcesen.5035
+UR  - https://www.semanticscholar.org/paper/207f09a43dd44c2d7d0e80cbe14e3ea5218d8ea8
+ER  - 
+
+TY  - JOUR
+TI  - Multiple time series database on microservice architecture for IoT-based sleep monitoring system
+AU  - Eko Simanjuntak
+AU  - N. Surantha
+PY  - 2022
+T2  - Journal of Big Data
+AB  - Monitoring health status requires collecting a large amount of data from the human body. The sensor can be used to collect data from the human body. The sensor transmits data for almost every second across the internet. The challenge of the health monitoring system is the massive amount of incoming data. Therefore, a system capable of sending, storing, analyzing, and visualizing vast amounts of data is required for health monitoring. A previous study proposed microservice and event-driven architecture. It also proposed a single database for all services and a relational database management system (RDBMS) for storing time series data, which might reduce the data transmission performance and reliability. This research intends to improve the monitoring system from the previous study to accommodate a greater throughput, faster database read and write operations, and a more reliable system design. The improvement consists of multiple changes in system architecture and technology. A multi-database is proposed in the system architecture to improve system reliability. Time series database and Message Queue Telemetry Protocol (MQTT) server are proposed as an upgrade on technology. As a result, the proposed system throughput is 2.43 times faster than the old system. On database performance, the new system's database write speed is 20.95 times faster and the database read speed is 1.64 times faster than the old system. The proposed system also achieves better scalability, resilience, and independence.
+DO  - 10.1186/s40537-022-00658-4
+UR  - https://www.semanticscholar.org/paper/2719c39b34c809b7ef8b25eec8b7d9224558b588
+ER  - 
+
+TY  - CONF
+TI  - Comparison Between Time Series and Relational Databases
+AU  - Alpar Türkoğlu
+AU  - Onurcan Ersen
+AU  - Ibrahim Onuralp Yigit
+AU  - Dincer Unal
+AU  - Hatice Golcuk
+PY  - 2024
+T2  - 2024 9th International Conference on Computer Science and Engineering (UBMK)
+AB  - This paper proposes using time series databases instead of relational databases for monitoring the distributed systems utilized in surface and underwater platforms developed by Havelsan. Within the scope of this study, it has been observed that time series databases, such as InfluxDB and Prometheus, exhibit significantly shorter query return times in the Grafana visualization tool and occupy considerably less disk space compared to relational databases like MySQL
+DO  - 10.1109/UBMK63289.2024.10773532
+UR  - https://www.semanticscholar.org/paper/28106d5a262b0ae4c8a4649d364b0952fe27ab4f
+ER  - 
+
+TY  - JOUR
+TI  - Selecting a Monitoring Technology for a Control System of Distributed Oil Production Facilities
+AU  - M. Lobur
+AU  - M. Malyar
+PY  - 2024
+T2  - Energy Engineering and Control Systems
+AB  - The article proposes the structure of a SCADA system for monitoring and control of oil production facilities that are distributed over a large area. The main emphasis is on the selection of technology that will enable effective monitoring of the equipment of each oil well. Factors such as reliability, ease of use, availability of protection against third-party interference, as well as availability and accessibility of an open-source software code were taken into account. After reviewing the most common software platforms, a system based on Prometheus and Grafana was selected. It is a combination of the Prometheus time series database server and the Grafana information visualization and analysis system. The important factors that determined the choice of this platform were the availability of the open source code and a large library of ready-made templates for displaying the well parameters in real time. An example of the created visualization window of the dynamometer card of the well, built on the basis of the experimentally recorded data, is presented.
+DO  - 10.23939/jeecs2024.01.028
+UR  - https://www.semanticscholar.org/paper/3f722b14e4ed8c242ef204c247c3fd904f381696
+ER  - 
+
+TY  - GEN
+TI  - Deploying a Transformer-based Model in Microservices Architecture: An Approach for Real-Time Body Pose Classification
+AU  - Enrique Bances P
+AU  - Vedant Dalvi
+AU  - U. Schneider
+AU  - T. Bauernhansl
+PY  - 2025
+T2  - AHFE International
+AB  - Real-time body pose classification is essential in preventing injuries caused by repetitive strain or poor ergonomics. In industrial environments, ensuring worker safety often requires monitoring the poses of multiple individuals performing different tasks. However, analysing the movements of many workers simultaneously presents computational challenges, potentially impacting accuracy and latency. In this context, microservices architecture offers significant advantages for enabling individual application functionalities to operate independently. Also, this architecture allows systems to scale efficiently in response to specific workload demands by adding CPU, memory, and storage resources, improving system performance and resource efficiency.This study evaluates the scalability of a real-time body pose classification system deployed using a microservices architecture, comparing it against a traditional monolithic approach. The system used a transformer-based model designed to monitor awkward body positions and identify constraints in joint movements. The methodology involves offline training on sequential data representing body joint angles, collected using an IMU sensor-based motion capture (MoCap) system. The system streams joint angles wirelessly from participants performing logistic tasks, such as lifting and carrying sandbags, in an industrial setting.Once trained, the classification model is deployed in real-time, processing streaming data for live body pose classification. Inference results from both architectures are stored in a time-series database for performance analysis. Scalability tests were conducted by deploying services for varying numbers of participants (one, three, five, and ten) in parallel across both architectural setups. Data throughput, latency, and resource utilisation (CPU and memory usage) were monitored during load testing.The results show that the microservices architecture outperforms the monolithic architecture in scalability. When scaled to accommodate multiple participants, it achieved higher data throughput, reduced latency by 18-48%, and decreased CPU usage by 18-44%. These findings validate the effectiveness of microservices architecture in enhancing the performance and scalability of real-time body pose classification systems.The method involves offline training of a transformer model on sequential data of body joint angles from participants performing a logistic task of lifting and carrying sandbags in an industrial environment. The data was collected from multiple participants using an IMU sensor-based motion capture (mocap) system that streams body joint angles wirelessly. Data was cleaned, labeled, and processed to train the transformer-based deep learning model. A data streaming pipeline from the mocap suit was set up, which streams the body joint angles in a Kafka topic in real-time. Once trained, the classification model is deployed online, receiving real-time streaming data for body pose classification. In the microservices-based application, the data obtained in the server is processed through a data processing microservice and later through an inference/classification service that predicts the real-time body pose for the logistic task. On the other hand, the data is processed, and inference is computed on the processed data in the same monolithic code. The inference results from both architecture-based applications are saved in a time-series database for performance evaluation.The scalability performance of the developed application was tested by deploying services for one, three, five, and ten participants in parallel under both architectures. The data throughput, latency, and resource utilization (CPU and memory usage) were monitored during the load testing. The results demonstrated that microservices architecture provides higher data throughput, reduces latency by 20%, and lowers CPU consumption by 40% compared to the monolithic architecture when scaled to multiple participants. The test results validated the scalability benefits of microservices architecture for a real-time body pose classification application.
+DO  - 10.54941/ahfe1005921
+UR  - https://www.semanticscholar.org/paper/5611da741a271a50722c9c2881dac8d027f93882
+ER  - 
+
+TY  - JOUR
+TI  - Lindorm TSDB: A Cloud-native Time-series Database for Large-scale Monitoring Systems
+AU  - Chun-Hui Shen
+AU  - Qian-Yu Ouyang
+AU  - Fei-Bo Li
+AU  - Zhipeng Liu
+AU  - Long-Chen Zhu
+AU  - Yu-Jie Zou
+AU  - Qing Su
+AU  - Tianhuan Yu
+AU  - Yi Yi
+AU  - Jian Hu
+AU  - Cen Zheng
+AU  - Bo Wen
+AU  - Hanbang Zheng
+AU  - Lu Xu
+AU  - Si-Cheng Pan
+AU  - Bin Wu
+AU  - Xiao He
+AU  - Ye Li
+AU  - Jian Tan
+AU  - Sheng Wang
+AU  - Dan Pei
+AU  - Wei Zhang
+AU  - Fei-Fei Li
+PY  - 2023
+T2  - Proceedings of the VLDB Endowment
+AB  - Internet services supported by large-scale distributed systems have become essential for our daily life. To ensure the stability and high quality of services, diverse metric data are constantly collected and managed in a time-series database to monitor the service status. However, when the number of metrics becomes massive, existing time-series databases are inefficient in handling high-rate data ingestion and queries hitting multiple metrics. Besides, they all lack the support of machine learning functions, which are crucial for sophisticated analysis of large-scale time series. In this paper, we present Lindorm TSDB, a distributed time-series database designed for handling monitoring metrics at scale. It sustains high write throughput and low query latency with massive active metrics. It also allows users to analyze data with anomaly detection and time series forecasting algorithms directly through SQL. Furthermore, Lindorm TSDB retains stable performance even during node scaling. We evaluate Lindorm TSDB under different data scales, and the results show that it outperforms two popular open-source time-series databases on both writing and query, while executing time-series machine learning tasks efficiently.
+DO  - 10.14778/3611540.3611559
+UR  - https://www.semanticscholar.org/paper/5643e86caf0449f7f06c3e024711592f8a20a1fc
+ER  - 
+
+TY  - JOUR
+TI  - From web platform to decision: a comprehensive approach for CNET in La Maná, Ecuador
+AU  - Franco Joel Lloacana Llugsa
+AU  - Steven Ricardo Castillo Calderón
+PY  - 2022
+T2  - Diginomics
+AB  - The document presented a comprehensive framework for designing and building a web application geared towards sales control and decision-making. It began with the consolidation of the web as infrastructure, interface and business space, and characterised the technological platform (HTML5, CSS3, JavaScript, HTTP/2, HTTPS) together with client-server architectures, PWA and WebAssembly. It analysed application types (static, dynamic, portals, animated) and linked them to contemporary patterns—three layers, microservices, serverless and PWA—evaluating their compromises in terms of modularity, deployment and maintenance. On that basis, he described the proposed stack: front-end with web standards and frameworks (React/Angular/Vue), back-end with PHP/Laravel or Python/Django, and relational persistence with MariaDB for its performance and compatibility with MySQL. He also considered the tactical use of WordPress when speed and extensibility were paramount, defining its limits in relation to transactional and analytical needs. Methodologically, he justified the adoption of an agile approach with Scrum for the CNET case in Cantón La Maná, highlighting incremental delivery, uncertainty management, and early feedback. He linked the development cycle with DevOps practices (CI/CD, automated testing, and infrastructure as code) to reduce time-to-value. At the analytical layer, he articulated a Business Intelligence model that integrated ETL processes, OLTP/OLAP data warehouses, dimensional modelling, and architectural options (traditional, modern, cloud, and distributed), proposing a hybrid deployment: central data governance and data marts by domain. Finally, it outlined a roadmap for security, observability and augmented analytics (forecasting, segmentation, anomaly detection) and recognised common risks —heterogeneous data quality and technical debt— as variables that can be managed through governance and continuous training.
+ 
+DO  - 10.56294/digi202215
+UR  - https://www.semanticscholar.org/paper/5a2ae6daa2ba693656766e6ea29f064870d43fbd
+ER  - 
+
+TY  - JOUR
+TI  - Model Context Protocol: Enhancing LLM Performance for Observability and Analytics
+AU  - Narendra Reddy Sanikommu
+PY  - 2025
+T2  - European journal of computer science and information technology
+AB  - The Model Context Protocol (MCP), developed by Anthropic, addresses critical limitations in how large language models (LLMs) process and interact with observability and analytics data in enterprise environments. The article examines how MCP establishes a standardized framework for managing context in LLM systems, enabling more effective handling of complex, real-time data streams. The protocol introduces sophisticated mechanisms for context encoding, management, interaction patterns, and output formatting that collectively enhance LLM performance in observability scenarios. By implementing strategic approaches such as differential updates, importance-based refresh rates, and contextual caching, MCP effectively mitigates common challenges including context overload, token window limitations, and dynamic context requirements. The framework enables seamless integration with diverse data sources including time-series databases, log management systems, service mesh telemetry, and business KPI systems. The article also explores scaling considerations for enterprise implementations and outlines the substantial benefits of MCP adoption, including enhanced insight generation, reduced operational overhead, improved decision support, and future-proofed analytics pipelines. Through structured context management, MCP transforms how LLMs understand and respond to observability data, enabling more accurate, efficient, and actionable analytics in complex distributed systems.
+DO  - 10.37745/ejcsit.2013/vol13n29112126
+UR  - https://www.semanticscholar.org/paper/6059e16ee4d0266841989399ace4f88e81fa3787
+ER  - 
+
+TY  - GEN
+TI  - Filling the Gaps in System Monitoring – Zombie Exporter: A Prometheus Exporter for Zombie Process Detection
+AU  - Timothy W. Tron
+AU  - Abdelbaset S. Hamza
+PY  - 2026
+T2  - SoutheastCon
+AB  - In academic labs, novice programmers frequently create zombie processes, with daily accumulations of 15-20 processes and deadline peaks exceeding 500. Left unmonitored, zombies can exhaust the process table and disrupt services. Prometheus Node Exporter (NE) exposes per-process-state counts via an optional processes collector (e.g., node_processes_state{state=“Z”}). However, this signal is (i) disabled by default, (ii) low-cardinality (no PID/PPID/command labels), and (iii) lacks first-class node identity (e.g., a stable node_ip label) in the emitted series. In practice, the only locator is the scrape-derived instance label, which is brittle across DNS changes, NAT, and relabeling and is insufficient for automated attribution and remediation workflows. We present Zombie Exporter (ZE), a lightweight Prometheus-compatible exporter that emits a labeled, stabilized metric including the host IP, enabling reliable attribution and policy actions. In production use, ZE maintained negligible overhead and detected zombie presence within typical scrape intervals. Consequently, we adopt ZE as the primary signal and treat NE as a secondary crosscheck.
+DO  - 10.1109/SoutheastCon63549.2026.11476121
+UR  - https://www.semanticscholar.org/paper/6490b03cdf30b879d69c16a1d0c2824ecffe97ce
+ER  - 
+
+TY  - JOUR
+TI  - Scalable Agentless Cloud Network Monitoring
+AU  - Morgan Brattstrom
+AU  - Patricia Morreale
+PY  - 2017
+T2  - International Conference on Cyber Security and Cloud Computing
+DO  - 10.1109/CSCloud.2017.11
+UR  - https://www.semanticscholar.org/paper/64cb5686ceb9ecff40e84c8ba6c71e95c336f7eb
+ER  - 
+
+TY  - JOUR
+TI  - Observability in Microservices: From Traditional Monitoring to Distributed System Intelligence
+AU  - Sunil Agarwal
+PY  - 2022
+T2  - International journal of computer technology and electronics communication
+AB  - The adoption of microservices structures has transformed the world of software development with unmatched scalability and responsiveness through which monolithic software can be broken down to separate units of manageable software. This change, however, has also added complexities of operations that can best be accommodated by traditional monitoring tools whose design is mainly done in good, host-based settings. This paper discusses how the reactive monitoring can be transformed into proactive and intelligent observability. We compile the findings of 30 current research papers to analyze the shortcomings of legacy systems, the principles of observability (logs, metrics, and traces) and the application of the artificial intelligence to handle high-cardinality telemetry data. The paper draws out the importance of distributed tracing and service mesh telemetry because they have led to the need to have visibility of the inter-service dependencies. We suggest an Observability Maturity Model, which helps organizations to overcome simple infrastructure monitoring to self-healing and predictive systems. The paper argues the role of advanced observability in determining the minimization of Mean Time to Recovery (MTTR) and enhancing the reliability of the system through different case studies.
+DO  - 10.15680/ijctece.2022.0506023
+UR  - https://www.semanticscholar.org/paper/65b491a25b2c6de14528fa211f5f31be569f98b0
+ER  - 
+
+TY  - JOUR
+TI  - Observability for AI-Enabled Cloud-Native Networks: A Unified Framework Integrating OpenTelemetry, CortexDB, Loki, GenAI, and RAG
+AU  - Sai Kalyan Reddy Pentaparthi
+PY  - 2025
+T2  - International Journal of Scientific Research in Computer Science Engineering and Information Technology
+AB  - Modern cloud-native networks built on ephemeral microservices generate massive volumes of telemetry data across disparate sources, making comprehensive observability increasingly challenging. This article presents a unified framework that integrates OpenTelemetry, specialized time-series databases, and advanced artificial intelligence techniques to address these challenges. The framework establishes a robust telemetry foundation by leveraging OpenTelemetry for standardized data collection while elevating events to first-class citizenship alongside traditional metrics, logs, and traces. This foundation is anchored by scalable storage solutions CortexDB for time-series metrics and Loki for log aggregation providing cost-effective persistence for historical analysis. The framework transforms raw telemetry into actionable intelligence through Generative AI, which automatically analyzes multi-modal observability data, identifies significant patterns, and proactively flags anomalies. To enhance contextual awareness, Retrieval-Augmented Generation (RAG) incorporates historical operational data and domain knowledge, significantly improving the accuracy and relevance of generated insights. The intelligent alerting system transcends traditional threshold-based approaches by implementing pattern-based, predictive, and contextual alerting through an AI-enhanced alert manager. Automated response capabilities range from diagnostic data gathering to fully autonomous remediation for well-understood issues. The integrated article dramatically reduces mean time to detection and resolution, decreases false positives, improves proactive issue identification, and enables significantly more efficient resource utilization, ultimately transforming observability from a reactive troubleshooting aid to a proactive operational intelligence platform for cloud-native networks.
+DO  - 10.32628/cseit25112811
+UR  - https://www.semanticscholar.org/paper/6626f869867617d5bd25b9ad2ffe7226a5b14b32
+ER  - 
+
+TY  - JOUR
+TI  - THE EVOLUTION FROM APM TO OBSERVABILITY IN CLOUD-NATIVE SYSTEMS: SYSTEMIC ANALYSIS, PHASE MODEL, AND APPLIED RECOMMENDATIONS
+AU  - Oleg Samoylov
+PY  - 2026
+T2  - Universum Technical sciences
+AB  - This paper examines the transformation of Application Performance Monitoring (APM) into observability in cloud-native microservices environments. The study targets practical engineering needs while grounding claims in peer-reviewed research (2021-2026) on distributed tracing, automated root cause analysis (RCA), AI-driven log analytics, and telemetry optimization. We propose a phase model that formalizes the transition from deterministic metrics-based monitoring to causal reconstruction of system behavior. An applied Observability Maturity Index (OI) is introduced, capturing signal diversity, cross-signal correlation, dependencygraph completeness, and analysis automation. Results suggest observability should be treated as a system architectural property rather than a mere feature set, especially for diagnosing previously unknown failure modes in highly dynamic cloud environments with high-cardinality telemetry.
+DO  - 10.32743/unitech.2026.143.2.22063
+UR  - https://www.semanticscholar.org/paper/675c34334cab1c1387f6d7a95b581bcd1cd380fe
+ER  - 
+
+TY  - CONF
+TI  - A Transnational Multi-cloud Distributed Monitoring Data Integration System
+AU  - Ming Lu
+AU  - Z. Nie
+AU  - Yatong Feng
+PY  - 2020
+T2  - 2020 IEEE 6th International Conference on Computer and Communications (ICCC)
+AB  - The complexity of many IT services and facilities has been continuously increasing, and the complexity of related monitoring systems and the difficulty of managing it are also growing rapidly. The integration and analysis of the time-series data acquired from monitoring systems are based on intelligent operation and maintenance. Due to the complex deployment of IT service and its infrastructure, as well as the large scale and high frequency of monitored indicators, the monitoring service and the integration of monitored data are further complicated. In the meantime, monitoring data is featured by low-value density, large volume, high requirements for real-time performance and reliability, complex process of transforming the time series data, which brings great challenges for the existing data integration systems. This paper proposes a distributed monitoring data integration system. The system achieves the efficient and reliable integration of time series monitoring data through a lightweight distributed architecture. Different methods of distributed scheduling are adopted by the system to achieve the elastic scaling of integrated computing power and adjust the load capacities of upstream and downstream time-series databases. The effectiveness of the designed system is verified in a data integration scenario from Prometheus/VictoriaMetrics to InfluxDB.
+DO  - 10.1109/ICCC51575.2020.9344893
+UR  - https://www.semanticscholar.org/paper/6d2ccdb2086f099cf8e94c33d6238e9115997baf
+ER  - 
+
+TY  - CONF
+TI  - AI-Driven Hybrid Forecasting for Sustainable Aviation and Development
+AU  - K. Babu
+AU  - P. Om Prakash
+AU  - N. Kanimozhi
+AU  - G. Sivashankar
+AU  - Divjyot Kaur Saini
+AU  - Sarat C. Sharma
+PY  - 2026
+T2  - International Conference on Information Security and Cryptology
+AB  - The aviation industry is expected to serve 4.3 billion passengers every year, while also committing to achieving net-zero carbon emissions by 2050 through ICAO's CORSIA framework. Currently, most decisionsupport systems that utilize demand forecasting and the management of emissions have a disconnect and create “planning blind spots” in the intersection of commercial growth, and environmental obligations. The system identifies EcoAvia-DSS as an end-to-end Hybrid (Forecasting/Prescriptive) Decision-Support System (DSS). This system consists of an ARIMA-LSTM-XGBoost cascaded forecasting engine, along with a sustainability analytics capability that comprises an Infrastructure Stress Index (ISI), a CO2 estimation module (based on ICAO standardized emission factors, namely 3.16 kg CO2/kg Jet-A) and a Passenger Carbon Efficiency Score (PCES). The system is deployed as a FastAPI microservice-based architecture that includes a PostgreSQL Time-Series Database, Redis In-Memory Cache and a Role-Differentiated Streamlit Dashboard. The system has been evaluated with a historical aviation database that spans three different demand regimes over a time frame of 2015 through 2023. The results show that the Hybrid Cascade outperformed any of the Best Standalone Baselines with an improvement of 12.3% in MAPE at the 12-month forecasting horizon (with an RMSE of 165.1K Passengers and an MAPE of 7.6%). The prescriptive DSS, which is an integrated combination of one of the following, 30% SAF Blending, 10% Terminal Capacity Expansion, and Slot Redistribution, provides a Composite PCES Improvement of 28% (compared with any of the other three tactics used independently). All 11 functional test cases passed validation. EcoAvia-DSS directly addresses UN SDGs 9, 11, and 13 by embedding sustainability as a first-class planning constraint rather than a post-hoc reporting metric.
+DO  - 10.1109/ICISC69558.2026.11680990
+UR  - https://www.semanticscholar.org/paper/73f89fa6ed010ff231679192cacf0fa3b9650674
+ER  - 
+
+TY  - JOUR
+TI  - Columnar and Idempotent Architecture for Financial Risk Analysis: Design and Evaluation with Apache Parquet and Business Intelligence
+AU  - Farit Reasco
+AU  - R. Plasencia
+PY  - 2026
+T2  - EduTech Systems &amp; Analytics
+AB  - This paper presents a portfolio-oriented financial analytics architecture that prioritizes operational simplicity, reproducibility, and low cost. The complete workflow relies on three pillars: (i) collaborative repositories for raw data ingestion; (ii) a modular ETL process in Python/Pandas that normalizes data, validates quality rules, calculates performance and risk indicators, and generates Apache Parquet columnar artifacts ready for consumption; and (iii) Microsoft Power BI as a highly memory-eﬃcient interactive visualization layer. The system is designed to be idempotent: the same input produces the same results, accompanied by footprints (hashes) and metadata that facilitate traceability. We describe how price calendar densification is managed, how portfolio and index are compared via rebasing, and the construction of high-interpretive-value DAX metrics (cumulative returns, 21D rolling volatility, ticker contribution, maximum drawdown, and seasonality). The integrated case study confirms massive throughput metrics with ultralow latencies while maintaining strict data contracts. Finally, we discuss evolutionary options towards automated temporal orchestration and microservices.
+DO  - 10.67991/etsa.vol1.2
+UR  - https://www.semanticscholar.org/paper/7c4c1f2ebbceec54ad448819d7154ba0b428d248
+ER  - 
+
+TY  - CONF
+TI  - Real-Time Server Monitoring and Notification System with Prometheus, Grafana, and Telegram Integration
+AU  - Moch Yudha Erian Saputra
+AU  - Noprianto
+AU  - Sofyan Noor Arief
+AU  - Vivi Nur Wijayaningrum
+AU  - Y. Syaifudin
+PY  - 2024
+T2  - 2024 ASU International Conference in Emerging Technologies for Sustainability and Intelligent Systems (ICETSIS)
+AB  - The server is a computer system that provides data services to users or clients. Regular server monitoring plays a crucial role in identifying and resolving overload issues. Unfortunately, not just anyone can carry out server monitoring because it requires understanding and the ability to interpret the information produced by the server, which is usually only pos-sessed by administrators. However, network administrators often fail to recognize network failures, resulting in time-consuming troubleshooting and causing fatal network degradation issues. In this research, system monitoring is proposed using the integration of Prometheus, Grafana, and Telegram. Prometheus acts as a data collection platform for servers via exporter nodes. The collected data is stored in a time series database and visualized using Grafana. Furthermore, Telegram is used as a medium for sending notifications directly when server overload occurs. Thus, administrators can easily monitor and resolve server problems in real-time. The test results of the server monitoring system using Prometheus and Grafana show excellent performance. The Node Exporter successfully displays the metrics data, and Prometheus effectively executes the configured server targets and dashboards. In addition, the system successfully sends notifications via Telegram based on predetermined parameters, as well as providing real-time information about abnormal events. The results of questionnaires from users show that the proposed method can help in server monitoring with an average percentage of 85.33%. Meanwhile, in performance assessments, the monitoring system is able to send notifications to users in less than 30 seconds when the server experiences problems, depending on the quality of the internet network. Test results show that this solution contributes significantly to maintaining server system performance and reliability.
+DO  - 10.1109/ICETSIS61505.2024.10459488
+UR  - https://www.semanticscholar.org/paper/7f3dbd7b0d01ff6a54211702c5a039167350ac40
+ER  - 
+
+TY  - JOUR
+TI  - MONITORING INFRASTRUKTUR JENKINS BERBASIS PROMETHEUS DAN GRAFANA
+AU  - Handipurnawan Satria
+AU  - Suryaningrat Suryaningrat
+PY  - 2026
+T2  - VOCATIONAL: Jurnal Inovasi Pendidikan Kejuruan
+AB  - As system complexity in DevOps environments increases, the need for effective and real-time monitoring becomes increasingly important, especially in Continuous Integration and Continuous Delivery (CI/CD) systems. Jenkins, as a CI/CD platform, is widely used to automate build, testing, and deployment processes, but still has limitations in terms of integrated and centralized monitoring. This study aims to analyze and implement a Jenkins infrastructure monitoring system by integrating Prometheus and Grafana to improve system observability. The method used in this study is the Software Development Life Cycle (SDLC) approach with the V-Model model. Prometheus is used as a time-series database to collect and store system metrics, while Grafana is used to visualize data in the form of an interactive dashboard. The results of the study show that the monitoring system built is able to improve real-time visibility of system conditions, simplify the performance analysis process, and accelerate problem detection and handling. Thus, this system contributes to improving system reliability and operational efficiency in the PT Herza Digital Indonesia environment.
+ABSTRAK
+Seiring dengan meningkatnya kompleksitas sistem dalam lingkungan DevOps, kebutuhan akan monitoring yang efektif dan real-time menjadi semakin penting, khususnya pada sistem Continuous Integration dan Continuous Delivery (CI/CD). Jenkins sebagai salah satu platform CI/CD banyak digunakan untuk mengotomatisasi proses build, testing, dan deployment, namun masih memiliki keterbatasan dalam hal monitoring yang terintegrasi dan terpusat. Penelitian ini bertujuan untuk menganalisis dan mengimplementasikan sistem monitoring infrastruktur Jenkins dengan mengintegrasikan Prometheus dan Grafana guna meningkatkan observabilitas sistem. Metode yang digunakan dalam penelitian ini adalah pendekatan Software Development Life Cycle (SDLC) dengan model V-Model. Prometheus digunakan sebagai time-series database untuk mengumpulkan dan menyimpan metrik sistem, sedangkan Grafana digunakan untuk memvisualisasikan data dalam bentuk dashboard interaktif. Hasil penelitian menunjukkan bahwa sistem monitoring yang dibangun mampu meningkatkan visibilitas kondisi sistem secara real-time, mempermudah proses analisis performa, serta mempercepat deteksi dan penanganan masalah. Dengan demikian, sistem ini berkontribusi dalam meningkatkan keandalan sistem serta efisiensi operasional di lingkungan PT Herza Digital Indonesia.
+ 
+DO  - 10.51878/vocational.v6i3.10832
+UR  - https://www.semanticscholar.org/paper/8028f74466047195c8f0f2ab48549aa65bc757a7
+ER  - 
+
+TY  - GEN
+TI  - Campus Electrical Energy Consumption Online Monitoring System Based on Microservice Architecture
+AU  - Chuan-Xiao Wang
+PY  - 2026
+T2  - 2026 6th International Symposium on Computer Technology and Information Science (ISCTIS)
+AB  - With the rapid development of smart campus construction and the increasing demand for energy management in universities, traditional monolithic architecture-based energy monitoring systems have exposed significant limitations in terms of scalability, maintainability, and real-time performance. This paper proposes a campus electricity energy consumption online monitoring system based on microservice architecture, which integrates Internet of Things (IoT), big data processing, and cloudnative technologies. The system adopts Spring Cloud as the microservice framework, uses MQTT protocol for smart meter data collection, employs Apache Kafka as the message queue, and utilizes InfluxDB as the time-series database for efficient storage and query of massive energy consumption data. Through containerization based on Docker and Kubernetes, the system achieves flexible deployment and elastic scaling. Experimental results demonstrate that compared with traditional monolithic architecture, the proposed microservice-based system reduces average response time by 65%, improves throughput by 120%, and enhances horizontal scalability by 180%. The system has been deployed in a university campus with 328 smart meters, successfully monitoring 5 major functional areas and achieving 15.2% energy savings through data-driven optimization strategies.
+DO  - 10.1109/ISCTIS70043.2026.11572046
+UR  - https://www.semanticscholar.org/paper/8736a8a93011f679afadf4329cb7c677a958d885
+ER  - 
+
+TY  - GEN
+TI  - Evaluation of time-series database on microservice architecture for health monitoring system
+AU  - Eko Simanjuntak
+AU  - N. Surantha
+AU  - S. Isa
+PY  - 2022
+T2  - International Symposium on Electronic System Design
+AB  - Recently, the research on daily health monitoring using a wearable sensor has been continually evolving. In the future, when this system is actually implemented, a vast amount of data transmission will be conducted from multiple sensors to the cloud server. A system capable of transmitting, storing, processing, and visualizing massive volumes of data is necessary for health monitoring. This research aims to develop a health monitoring system that can accommodate a high amount of data with high performance. The proposed techniques include numerous modifications to system architecture and technology. In the system architecture, a multi-database is proposed to enhance the reliability of the system. As an enhancement to the technology aspect, a time series database and MQTT server are proposed. As the result, the proposed system achieves significantly better performance in terms of throughput, database-writing speed, and database-reading speed compared to the existing system.
+DO  - 10.1109/ISESD56103.2022.9980618
+UR  - https://www.semanticscholar.org/paper/8810e472207f7b8d55f30f7927e17c3eec5808d7
+ER  - 
+
+TY  - JOUR
+TI  - Energy Savings & Resiliency with Closed Loop Platform Automation
+AU  - John J. Browne
+AU  - Krzysztof Kepka
+AU  - Patrick Kutch
+AU  - Sunku Ranganath
+PY  - 2019
+T2  - Traffic Monitoring and Analysis
+AB  - This demo showcases the advancements made through utilizing OPNFV Barometer project by introducing local and remote corrective action frameworks with industry standard cloud native orchestrators like Kubernetes, monitoring agents like Collectd, Time Series Database (TSDB) like Prometheus and InfluxDB for widely adopted NFV use cases of Virtual Border Network Gateway (vBNG) and Virtual Cable Modem Termination Systems (vCMTS). Leveraging advanced platform reliability and adaptive power saving telemetry, the demo provides methodologies in to identifying the platform capabilities & provision them for optimal run time power savings and reliability. The two part demo showcases in part one, automated memory fault detection and swap over of vBNG containers to hot stand by containers via local corrective action, while part two showcases adaptive power control of containerized vCMTS workload across multiple compute nodes, essentially providing closed loop platform automation.
+DO  - 10.23919/TMA.2019.8784669
+UR  - https://www.semanticscholar.org/paper/8b41ead9b25db8ac137b2482ad172e50b92dd41a
+ER  - 
+
+TY  - CONF
+TI  - Automated Resource Scaling in Kubeflow through Time Series Forecasting
+AU  - Adithya Subramaniam
+AU  - Aayush Subramaniam
+PY  - 2023
+T2  - 2023 IEEE 5th International Conference on Cybernetics, Cognition and Machine Learning Applications (ICCCMLA)
+AB  - With the rapid advent of digitization in the last decade, there is evidence of increased web traffic to applications and, more importantly, load on the underlying technology stack supporting large-scale applications. While failure to address the availability can prove to have a long-term impact, this research study aims to further the auto-scaling of cloud workflows and resources, supporting these applications through advanced forecasting techniques, employing machine learning models like ARIMA, SARIMA, Prophet, and LSTMs to estimate traffic to the application accurately. Large-scale operations are mimicked through Kubeflow, a machine learning platform providing a wide range of capabilities from model development to model inferencing to pipelines, and Prometheus, a time-series database, consuming the forecasted metrics to scale resources and workflows.
+DO  - 10.1109/ICCCMLA58983.2023.10346870
+UR  - https://www.semanticscholar.org/paper/8f282bedfc1f75cc00c8711d4abbfac42d6e5a61
+ER  - 
+
+TY  - GEN
+TI  - Implementing compression on distributed time series database
+AU  - Michael Burman
+PY  - 2017
+UR  - https://www.semanticscholar.org/paper/950c452638be15ec9fd00dc52bf22077d82dadf5
+ER  - 
+
+TY  - JOUR
+TI  - Self-Adapting CPU Scheduling for Mixed Database Workloads via Hierarchical Deep Reinforcement Learning
+AU  - Su-Chuan Xing
+AU  - Yi-Han Wang
+AU  - Wenhe Liu
+PY  - 2025
+T2  - Symmetry
+AB  - Modern database systems require autonomous CPU scheduling frameworks that dynamically optimize resource allocation across heterogeneous workloads while maintaining strict performance guarantees. We present a novel hierarchical deep reinforcement learning framework augmented with graph neural networks to address CPU scheduling challenges in mixed database environments comprising Online Transaction Processing (OLTP), Online Analytical Processing (OLAP), vector processing, and background maintenance workloads. Our approach introduces three key innovations: first, a symmetric two-tier control architecture where a meta-controller allocates CPU budgets across workload categories using policy gradient methods while specialized sub-controllers optimize process-level resource allocation through continuous action spaces; second, graph neural network-based dependency modeling that captures complex inter-process relationships and communication patterns while preserving inherent symmetries in database architectures; and third, meta-learning integration with curiosity-driven exploration enabling rapid adaptation to previously unseen workload patterns without extensive retraining. The framework incorporates a multi-objective reward function balancing Service Level Objective (SLO) adherence, resource efficiency, symmetric fairness metrics, and system stability. Experimental evaluation through high-fidelity digital twin simulation and production deployment demonstrates substantial performance improvements: 43.5% reduction in p99 latency violations for OLTP workloads and 27.6% improvement in overall CPU utilization, with successful scaling to 10,000 concurrent processes maintaining sub-3% scheduling overhead. This work represents a significant advancement toward truly autonomous database resource management, establishing a foundation for next-generation self-optimizing database systems with implications extending to broader orchestration challenges in cloud-native architectures.
+DO  - 10.3390/sym17071109
+UR  - https://www.semanticscholar.org/paper/9695f1fe17dbc3773c18f2e5b0971cff1ef0ce2a
+ER  - 
+
+TY  - JOUR
+TI  - Ontology-based Framework for Integration of Time Series Data: Application in Predictive Analytics on Data Center Monitoring Metrics
+AU  - L. Tuovinen
+AU  - Jaakko Suutala
+PY  - 2021
+T2  - International Conference on Knowledge Engineering and Ontology Development
+AB  - : Monitoring a large and complex system such as a data center generates many time series of metric data, which are often stored using a database system speciﬁcally designed for managing time series data. Different, pos-sibly distributed, databases may be used to collect data representing different aspects of the system, which complicates matters when, for example, developing data analytics applications that require integrating data from two or more of these. From the developer’s point of view, it would be highly convenient if all of the required data were available in a single database, but it may well be that the different databases do not even implement the same query language. To address this problem, we propose using an ontology to capture the semantic similarities among different time series database systems and to hide their syntactic differences. Alongside the ontology, we have developed a Python software framework that enables the developer to build and execute queries using classes and properties deﬁned by the ontology. The ontology thus effectively speciﬁes a semantic query language that can be used to retrieve data from any of the supported database systems, and the Python framework can be set up to treat the different databases as a single data store that can be queried using this semantic language. This is demonstrated by presenting an application involving predictive analytics on resource usage and electricity consumption metrics gathered from a Kubernetes cluster, stored in Prometheus and KairosDB databases, but the framework can be extended in various ways and adapted to different use cases, enabling machine learning research using distributed heterogeneous data sources.
+DO  - 10.5220/0010650300003064
+UR  - https://www.semanticscholar.org/paper/9b5697892e25443213aa4f1b66dc9e80ef454f83
+ER  - 
+
+TY  - GEN
+TI  - Investigating Wireless Sensor Networks for Node Performance in Landslide Mitigation Tools Using Grafana and Prometheus
+AU  - Bagaskara Anandayutya
+AU  - A. B. Pantjawati
+AU  - Nurul Fahmi Arief Hakim
+PY  - 2025
+T2  - 2025 5th International Symposium on Materials and Electrical Engineering (ISMEE)
+AB  - Node performance affects wireless sensor network (WSN) dependability in crucial applications like avalanche mitigation. Node failure reduces mitigation system efficacy and can cause data loss. The article presents a Grafana and Prometheus-based node performance monitoring system that monitors operational parameters in near-real time and sends automatic notifications of node failures. The approaches involve developing nodes and LoRa gateways to record metrics, integrating Prometheus and Pushgateway as time series database servers, visualizing data metrics in Grafana, and testing Telegram alert alerts. Simulated node failure, repair, sensor anomaly detection, and power supply monitoring were used for testing. The test findings show that a Grafana-designed dashboard visualization can monitor node uptime, voltage, and sensor metrics in near-real time. The dashboard displays metric data and generates alerts by changing panel color. In each circumstance, the system can send Telegram messages of failure. Notification delivery is also good, with a 30 -second delay between failure detection and notification sending. Through sensor anomaly detection, the monitoring system can help operators make quick maintenance or repair choices by identifying potential damage.
+DO  - 10.1109/ISMEE68179.2025.11472853
+UR  - https://www.semanticscholar.org/paper/a05531d99d9e345abce28bca760b9dadd9f0481b
+ER  - 
+
+TY  - CONF
+TI  - EvidenceLake: AI-Guided Evidence-Preserving Tiered Storage and Query Planning for High-Cardinality Cloud Observability Data
+AU  - Sneha Gullapalli
+PY  - 2026
+T2  - 2026 5th International Conference on Electronics Representation and Algorithm (ICERA)
+AB  - High-cardinality observability attributes—tenant identifiers, ephemeral workload IDs, trace identifiers, and object-key prefixes—force an expensive choice: index every value for fast investigation, or discard fields that establish incident scope and impact. We present EvidenceLake, a storage and query-planning layer that treats diagnostic evidence as a first-class storage objective. The running system comprises a ClickHouse hot tier, an Apache DataSketches approximate tier (HyperLogLog, Count-Min, Top-K, and KLL/t-digest quantiles), and a MinIO/Parquet cold provenance tier. EvidenceLake assigns each attribute-scope slice to an exact, bounded-approximate, or cold representation under a storage budget and returns an explicit evidence state: exact, approximate-with-error, or rehydrated. On an OpenTelemetry-style workload of 1,612,800 events (486,273 rows/s measured ingest; 132 MB raw on disk) with four injected incident scenarios, EvidenceLake retained 100% of incident evidence at 45.5% of the full-exact hot footprint, rehydrating only 10.3% of 136 incident-critical queries, with 0.34% mean analytical error. At a comparable budget, cost-only tiering preserved 94.1% of evidence and answered 5.9% of incident queries from unescalated approximations. An ablation identifies anomaly relevance as the dominant utility signal, and a cardinality-explosion drift experiment shows 100% evidence coverage where static-cap and cost-only policies fall to 40% and 80%. The artifact includes the workload generator, seeds, tier-decision logs, and analysis scripts.
+DO  - 10.1109/ICERA72709.2026.11666649
+UR  - https://www.semanticscholar.org/paper/a15825be6141a68a55e10bf260aa8be9bd38ab13
+ER  - 
+
+TY  - JOUR
+TI  - Bringing LLMs to Cloud Log Analysis: Applied Techniques and Engineering Guidance
+AU  - A. Mandadi
+PY  - 2023
+T2  - International Journal of Scientific Research and Modern Technology
+AB  - Cloud-native computing has completely overhauled the software design and operation of today's software systems, and has enabled organizations to deploy scalable applications using distributed microservices, containers, and orchestration platforms like Kubernetes. These architectures deliver agility and scalability, but also produce vast amounts of diverse log data that are difficult for traditional monitoring and observability solutions to handle. The traditional log analysis methods, such as keyword matching, rule-based filtering, and statistical anomaly detection, are unable to capture the contextual relationships between the complex operational events, which leads to delayed fault diagnosis, too many false alarms, and higher operation burden. The introduction of Large Language Models (LLMs) has opened the door to new ways of using cloud log analysis, such as natural language understanding, contextual reasoning, and semantic interpretation, to help engineers better identify operational problems quickly.
+In this paper, we explore how LLM models can be used in three essential cloud log analysis tasks: failure signal detection, anomaly explanation, and cloud incident summarization. The paper does not offer a benchmark comparison of different models but rather consolidates applied engineering methodologies to enable a successful integration of LLMs within cloud observability workflows. Special focus is placed on how to prompt engineers to work with log-centric inputs, how to manage high-cardinality log repositories with Retrieval-Augmented Generation (RAG), and deployment considerations, including latency, computational cost, scaling, and operational governance.
+DO  - 10.38124/ijsrmt.v2i12.1568
+UR  - https://www.semanticscholar.org/paper/a3de27c3f156d70c87b54a7bd966f5ec32f12b86
+ER  - 
+
+TY  - CONF
+TI  - Sasquatch: Rubin Observatory metrics and telemetry service
+AU  - A. Fausti
+AU  - F. Economou
+AU  - Michael A. Reuter
+AU  - J. Sick
+AU  - R. Allbery
+AU  - Adam J. Thornton
+PY  - 2024
+T2  - Astronomical Telescopes + Instrumentation
+AB  - At Vera C. Rubin Observatory, the need to manage metrics and telemetry data efficiently led to the creation of Sasquatch. Sasquatch consolidates our high-frequency telemetry harness, which captures the observatory engineering data, with the science performance metrics measured by the LSST Science Pipelines. Sasquatch utilizes InfluxDB, a time series database, to efficiently store and query time-series data. We combine InfluxDB Enterprise with Apache Kafka and deploy our solution on the Kubernetes platform. Our current setup at the US Data Facility enables real-time access to data mirrored from the Summit and leverages tools like Chronograf for time series data visualization, Kapacitor for alert management, and the Rubin Science Platform’s notebook environment for data analysis using Python. Sasquatch is currently employed during Rubin Observatory’s System Integration Testing and Commissioning phase and is an essential service as we transition into survey operations.
+DO  - 10.1117/12.3019081
+UR  - https://www.semanticscholar.org/paper/a9acaefe8b3ac90ab42ae2463ad30ec88354e613
+ER  - 
+
+TY  - JOUR
+TI  - Rule Graph-Based Low-Code Control for Renewable Energy and Storage Stations
+AU  - Jia-Cheng Li
+AU  - Meng-Han Xiao
+AU  - Chang Ye
+AU  - Xun Xu
+AU  - Yu-Wei Gui
+PY  - 2026
+T2  - Electronics
+AB  - Renewable energy and energy storage stations require frequent updates of monitoring and control logic across heterogeneous devices and changing operating strategies. This paper proposes a rule graph-based reference architecture that combines low-code logic configuration, graph–model semantic binding, and microservice-oriented functional decomposition. A component status matrix separates the target architecture from the implemented subset. The runnable subset comprises a minimal FastAPI backend, REST/WebSocket telemetry interfaces, an in-process queue, and stateful rule evaluators; gateway, authentication, external message bus, time-series database, visual editor, and industrial protocol services remain design-level elements. Beyond the original single-rule example, a priority-ordered multi-device rule is implemented for cooperative BESS dispatch, communication/topology blocking, low-SOC protection, frequency-based load shedding, backup request, and five-sample recovery release. Existing local network benchmarks are complemented by a 600-step software-in-the-loop trace with scripted telemetry fluctuations and communication quality faults and by 500 in-process ASGI timing samples at each of the four point levels. The trace produced no safety dispatch or protected device violations. P99 application path latency ranged from 1.1962 to 5.5287 ms, but one 75.3065 ms outlier exceeded a 50 ms reference deadline, demonstrating that the Windows/FastAPI path is not deterministic. No industrial controller, hardware-in-the-loop facility, field data, or engineer usability study was used. Accordingly, the paper makes no claim of industrial real-time readiness or measured development effort reduction.
+DO  - 10.3390/electronics15163745
+UR  - https://www.semanticscholar.org/paper/ad92ac01f2b3c56fa1568757e53f753b395596af
+ER  - 
+
+TY  - JOUR
+TI  - ENERGY EFFICIENCY AND TOTAL COST OF OWNERSHIP  OF MULTI-LAYER DATA STORES
+AU  - B. Zubal
+PY  - 2025
+T2  - Herald of Khmelnytskyi National University. Technical sciences
+AB  - Enterprises now expect the same data platform to serve business-intelligence SQL, relationship analytics and large-language-model–driven semantic search. The practical response is a poly-store that combines a Lakehouse core with graph and vector indexes. Although performance benefits are well documented, quantitative evidence of operational footprint – energy demand, carbon emissions and total cost of ownership (TCO) – is scarce.
+This paper presents a thirty-day, twelve-hours-per-day benchmark that compares an NVMe-backed ClickHouse cluster with a three-layer prototype (Delta Lake + Neo4j + Milvus) deployed on Microsoft Azure and Amazon Web Services. The workload blends 40 % TPC-DS OLAP queries, 30 % LDBC graph traversals, 20 % ANN-Bench vector searches and a 10 % change-data-capture (CDC) ingest stream. For every 100 000 successful queries were recorded watt-hours via the providers’ Energy/Emissions APIs, dollars at April-2025 list prices and a sustainability-adjusted TCO (TCO-S) that monetises CO₂-equivalent emissions at 80 $ t⁻¹.
+Under steady load, the poly-store burns around 34 % less electricity and lowers TCO-S by around 27 % thanks to serverless compute de-allocation, specialised query engines and 2.7× columnar compression. A 30-minute CDC surge that quadruples ingest rate doubles both metrics unless tiered SSD caching and simple back-pressure are activated; these mitigations cap the spike at +38 % energy and +31 % cost. Migrating only the object-storage bucket from a high-carbon (around 230 g CO₂e kWh⁻¹) to a low-carbon (around 25 g) region trims TCO-S by a further 11 % without breaching a 100 ms latency budget.
+The contribution is threefold: the first cloud-native dataset that unites relational, graph and vector modalities with energy metrics, the one-number TCO-S indicator that fuses financial and ESG perspectives and  a reproducible experimental setup demonstrating consistent results with minimal variance (≤ 5 % variance). Findings recommend Lakehouse poly-stores for everyday analytics, advise SSD caching for bursty ETL and highlight geography as a low-hanging optimization lever for carbon-aware data platforms.
+DO  - 10.31891/2307-5732-2025-355-25
+UR  - https://www.semanticscholar.org/paper/b571141a38aa6c9d8eb27fe4f25b30f96c12d76e
+ER  - 
+
+TY  - JOUR
+TI  - ByteSeries: an in-memory time series database for large-scale monitoring systems
+AU  - Xuan-Hua Shi
+AU  - Ze-Zhao Feng
+AU  - Kai-Xi Li
+AU  - Yongluan Zhou
+AU  - Hai Jin
+AU  - Yan Jiang
+AU  - Bing-Sheng He
+AU  - Zhijun Ling
+AU  - Xin Li
+PY  - 2020
+T2  - ACM Symposium on Cloud Computing
+AB  - Monitoring large-scale and complex systems often generates high-dimensional and highly dynamic time series data. In such a scenario, massive metadata has to be maintained to support efficient querying, whose large footprint poses great challenges to in-memory databases. In this paper, we present ByteSeries, an in-memory time series database that is designed specifically for large-scale monitoring systems to manage high-dimensional time series. We start with an analysis of the production data and workload at ByteDance's metric monitoring system, which contains over 10 billion time series dimensions. The observation of high overhead of metadata management in high-dimensional time series data calls for a rethink of time series database systems. Byte-Series's memory structure employs the novel Compressed Inverted Index to effectively compress metadata while maintaining high efficiency for multi-dimensional queries. In addition, an algorithm is proposed to effectively convert data into compressed form without sacrificing the data ingestion throughput. We experimentally evaluate ByteSeries by comparing it with ByteDance's original production system, tsdc, as well as two open-source systems, namely Gorilla and Prometheus. We show that ByteSeries significantly improves over ByteDance's original production system by 1) reducing the memory footprint of metadata by 60% and the whole memory consumption by 50%, and 2) speeding up multi-dimensional queries by 1.8x-10.7x.
+DO  - 10.1145/3419111.3421289
+UR  - https://www.semanticscholar.org/paper/b6587441cf4a1f0fb36c91e27a01ce1527f630d7
+ER  - 
+
+TY  - JOUR
+TI  - Journey to Excellence: Strategic Framework for Enterprise BI Migration
+AU  - Penta Rao Marapatla
+PY  - 2025
+T2  - International Journal of Computational and Experimental Science and Engineering
+AB  - Enterprise business intelligence platform migration constitutes a transformative organizational initiative demanding coordination across technical infrastructure, financial considerations, and workforce adaptation dimensions. The framework examines challenges encountered during transitions from established reporting environments such as IBM Cognos, SAP BusinessObjects, and Oracle OBIEE toward contemporary cloud-native analytical platforms including Power BI, Tableau, Looker, and Qlik Sense. Strategic assessment commences with methodical usage pattern examination through metadata extraction utilities and asset classification approaches, facilitating informed choices regarding migration parameters and resource distribution. Platform assessment incorporates total ownership cost analyses, feature compatibility verification through automated assessment instruments, and sustained scalability specifications encompassing elastic computational provisioning alongside real-time streaming analytical capabilities. Technical confirmation secures smooth transitions via systematic data lineage recording using solutions like Alation and Collibra, SQL dialect verification procedures, DAX and MDX translation confirmation, and prototype construction for sophisticated OLAP structures and parameterized reporting components. The execution framework highlights parallel environment functioning throughout migration intervals with automated data comparison scripts, thorough user validation procedures employing regression verification frameworks, and cyclical feedback integration via Agile sprint methodologies. Change facilitation approaches concentrate on stakeholder engagement through organizational meetings and executive monitoring tools, practical training curriculum creation with experimental environments, and incremental retirement procedures minimizing operational interruptions through graduated deployment tactics. Organizations adopting this methodical framework accomplish successful platform conversions while preserving data consistency through ETL confirmation checkpoints, user engagement metric monitoring via telemetry analytical tools, and operational persistence through active-active deployment structures.
+DO  - 10.22399/ijcesen.4121
+UR  - https://www.semanticscholar.org/paper/bc5b05bf732568afd8ff989487bb042ce3426b7a
+ER  - 
+
+TY  - GEN
+TI  - Deterministic Lightweight Observability for Edge and Cloud-Native Applications
+AU  - Rishi Kumar Singh
+AU  - Pankaj Kumar
+AU  - Praveen Kumar Rai
+PY  - 2026
+T2  - 2026 IEEE Global Symposium on Emerging and Communication Technologies (GSEACT)
+AB  - Modern observability platforms are primarily engineered for distributed cloud-native systems and rely on exporters, collectors, and external time-series databases. While effective at scale, these architectures introduce infrastructural and computational overhead that is disproportionate for single-instance, edge, and resource-constrained deployments. This paper presents a deterministic lightweight observability architecture that enables structured endpoint-level telemetry with formally bounded runtime and memory overhead. The proposed model integrates constant-time request instrumentation, bounded in-memory aggregation, and dual-trigger asynchronous batch persistence to minimize event-loop interference and write amplification. Designing a formal runtime decomposition allows for dividing latency and observability costs within an application and shows the ability to have an O(1) overhead per request. An analytical analysis shows the write frequency has been greatly reduced when compared to persistently doing synchronous writes from within an application, and empirical data has shown stability of throughput to less than 10% of that of the baseline execution at high levels of concurrency. This new framework provides a sound architectural base for providing edge native observability without reliance on large monitoring infrastructures.
+DO  - 10.1109/GSEACT68539.2026.11620228
+UR  - https://www.semanticscholar.org/paper/c25ce107156d5494ac3c410dba9d49b9aca42038
+ER  - 
+
+TY  - JOUR
+TI  - Engineering Scalable Log Aggregation and High-Cardinality Incident Dashboards for Distributed Microservice Architectures
+AU  - Anupam Anand Ojha
+PY  - 2021
+T2  - International Journal of Innovative Research in Engineering &amp; Multidisciplinary Physical Sciences
+AB  - The transition from monolithic architectures to distributed microservices has introduced a "visibility tax," where the overhead of understanding system behavior often exceeds the complexity of the features being built. Traditional centralized logging mechanisms frequently collapse under the volume of high-cardinality telemetry generated by short-lived containers. This paper proposes a robust framework for log search and incident response based on a tiered-indexing strategy and metadata-driven correlation. Drawing from over a decade of experience in high availability backend engineering, I detail a system design that leverages asynchronous ingestion via Kafka and enrichment filters in Java to bridge the gap between raw text logs and actionable operational intelligence. Experimental validation demonstrates that the proposed architecture reduces Mean Time to Resolution (MTTR) by 42% while maintaining a 30% lower storage footprint compared to standard ELK implementations.
+DO  - 10.37082/ijirmps.v9.i3.233028
+UR  - https://www.semanticscholar.org/paper/cb65e06f672f681dbc8efa3b0626cdf663b63167
+ER  - 
+
+TY  - JOUR
+TI  - Prometheus-Powered Insight: Monitoring Koji’s performance
+AU  - Marta Vila Fernandes
+PY  - 2025
+T2  - EPJ Web of Conferences
+AB  - Efficient, ideally fully automated, software package building is essential in the computing supply chain of the CERN experiments. With Koji, a very popular software building system used in the upstream Enterprise Linux communities, CERN IT provides a service to build software and images for the Linux OSes we support. Due to the criticality of the service and the limitations in Koji’s built-in monitoring, the CERN Linux team implemented new functionality to allow integration with Prometheus, an open-source monitoring system and time-series database. This contribution will give an overview of Koji and its integration with Prometheus and Grafana, explain the challenges we tackled during the development of the integration, and how we’re benefiting from these new metrics to improve the quality of the service.
+DO  - 10.1051/epjconf/202533701071
+UR  - https://www.semanticscholar.org/paper/d159849b84c870764c1d5123945819b1422ca995
+ER  - 
+
+TY  - GEN
+TI  - Performance Optimization in AWS Glue: Tuning Techniques and Resource Management
+AU  - Ravi Kiran Kodali
+AU  - Ashok Gadi Parthi
+AU  - Balakrishna Pothineni
+AU  - Srivenkateswara Reddy Sankiti
+AU  - Dinesh Eswararaj
+AU  - Prema Kumar Veerapaneni
+AU  - Vivekananda Jayaram
+AU  - Seema G. Aarella
+PY  - 2025
+T2  - International Symposium on Smart Electronic Systems
+DO  - 10.1109/iSES67504.2025.00088
+UR  - https://www.semanticscholar.org/paper/d356245e2d7e95bb08eedc4a4a056c9a818169a6
+ER  - 
+
+TY  - CONF
+TI  - Methodology for the Organization and Application of Satellite Telemetry Data Based on Cloud Database
+AU  - Bin-Han Xiao
+AU  - Xiao-Juan Sun
+AU  - Yong-Quan Ni
+AU  - Yue Yu
+AU  - Wen-Hao Mou
+AU  - Jie Yu
+PY  - 2024
+T2  - 2024 10th International Conference on Computer and Communications (ICCC)
+AB  - As the space industry in China experiences rapid growth, the number of satellites in orbit is steadily increasing. Satellites collect various physical and environmental parameters via onboard sensors, collectively known as satellite telemetry data. These data are crucial for real-time monitoring of satellite conditions and hold significant value for operational assessment and maintenance. Given that satellites can remain operational for up to a decade, the volume of telemetry data generated is substantial. To address the challenges of scalable storage and timely query performance for large-scale telemetry data, this paper proposes an organization and application method based on a cloud-native time-series database. The proposed method employs multi-satellite and multi-parameter partitioning and data sharding methods, combined with summary storage method to achieve large-scale telemetry data storage. Additionally, it employs a combination of parallel and summary queries to ensure rapid data query. The Lindorm time-series database is selected for testing and validation. The results show that the proposed method has greatly enhanced both the storage and query efficiency of satellite telemetry data and the query latency for three typical telemetry data application scenarios has been reduced to the second level.
+DO  - 10.1109/ICCC62609.2024.10942064
+UR  - https://www.semanticscholar.org/paper/d38c3ad43ba029998aae003e4f2924d0fcb2b4e4
+ER  - 
+
+TY  - JOUR
+TI  - Signal Overload in Cloud-Native Observability Platforms: A Scalable Framework for Telemetry Correlation
+AU  - Sunil Agarwal
+PY  - 2024
+T2  - International journal of research and applied innovations
+AB  - The rapid expansion of cloud-native architectures and microservices has resulted in an exponential
+increase in telemetry data generated across distributed systems. Modern observability platforms ingest high-cardinality
+logs, metrics, traces, and event streams at scale; however, this abundance of signals frequently leads to signal overload,
+alert fatigue, and delayed root cause identification. While observability has evolved beyond traditional infrastructure
+monitoring, scalable and context-aware correlation of heterogeneous telemetry remains a fundamental challenge in
+large-scale production environments.
+This paper investigates the problem of signal overload in cloud-native observability platforms and introduces a scalable
+framework for telemetry correlation. The proposed framework integrates hierarchical signal classification, dependency-
+aware context propagation, and graph-based service modelling to aggregate related telemetry across distributed
+components. Machine learning–assisted clustering techniques are incorporated to reduce redundant alerts and improve
+incident prioritization in high-cardinality environments.
+Through analytical modelling and representative distributed system scenarios, the study demonstrates how structured
+telemetry correlation can reduce diagnostic complexity, improve triage efficiency, and support faster incident
+resolution. The framework contributes a systematic approach to managing telemetry scale and provides practical
+guidance for designing resilient, intelligence-driven observability architectures in modern cloud-native systems.
+DO  - 10.15662/ijrai.2024.0702009
+UR  - https://www.semanticscholar.org/paper/d4c2a043fe38ec36c45df6876db2842a68815f6e
+ER  - 
+
+TY  - JOUR
+TI  - SRE-Llama - Fine-Tuned Meta’s Llama LLM, Federated Learning, Blockchain and NFT Enabled Site Reliability Engineering(SRE) Platform for Communication and Networking Software Services
+AU  - Eranga Bandara
+AU  - S. Bouk
+AU  - Sachin Shetty
+AU  - R. Mukkamala
+AU  - Abdul Rahman
+AU  - Peter B. Foytik
+AU  - Ross J. Gore
+AU  - Xue-Ping Liang
+AU  - Ng Wee Keong
+AU  - Kasun de Zoysa
+PY  - 2025
+T2  - International Conference on Blockchain Computing and Applications
+AB  - Software services are crucial for reliable communication and networking, therefore, Site Reliability Engineering (SRE) is important to ensure these systems stay reliable and perform well in cloud-native environments. SRE leverages tools like Prometheus and Grafana to monitor system metrics, defining critical Service Level Indicators (SLIs) and Service Level Objectives (SLOs) for maintaining high service standards. However, a significant challenge arises as many developers often lack indepth understanding of these tools and the intricacies involved in defining appropriate SLIs and SLOs. To bridge this gap, we propose a novel SRE platform, called “SRE-Llama”, enhanced by Generative-AI, Federated Learning, Blockchain and NonFungible Tokens (NFTs). This platform aims to automate and simplify the process of monitoring, SLI/SLO generation, and alert management, offers ease in accessibility and efficy for developers. The automation processes are governed by smart contracts on the Blockchain, ensuring transparency and security. The system operates by capturing metrics from cloud-native services and storing them in a time-series database, like Prometheus and Mimir. Utilizing this stored data, our platform employs Federated Learning models to identify the most relevant and impactful SLI metrics for different services and SLO objectives values, addressing concerns around data privacy and decentralized data sources. Subsequently, custom-trained Meta’s Llama-3 LLM is adopted to intelligently generate SLIs, SLOs, Error-budgets, and associated alerting mechanisms based on these identified SLI metrics. The Llama-3-8B LLM has been quantized and finetuned using Quantized Low-Rank Adaptation (QLoRA) to ensure optimal performance on consumer-grade hardware. A unique aspect of our platform is the encoding of generated SLIs and SLOs as NFT objects, which are then stored on a Blockchain. This feature provides immutable record-keeping and facilitates easy verification and auditing of the SRE metrics and objectives. It enhances the traceability and accountability of the SRE processes, offering a verifiable and transparent record of the system’s performance standards. The proposed SRE-Llama platform prototype has been implemented with a use case featuring a customized Open5GS 5G Core.
+DO  - 10.1109/BCCA66705.2025.11229660
+UR  - https://www.semanticscholar.org/paper/e88d137e5fccec81f82df6e3e4f87e1b2aa175e6
+ER  - 
+
+TY  - JOUR
+TI  - NovaFabric: Tamper-Evident, Replayable Evidence for Autonomous AI Agent Runs
+AU  - Mohsen Seyedkazemi Ardebili
+PY  - 2026
+T2  - arXiv.org
+AB  - When an autonomous AI agent does something consequential, what can be proven about what it did? Agent-observability platforms capture traces, but a trace is mutable: alterable undetected, with no recipe for re-executing it, silent on whether captured secrets were removed. Regulation (EU AI Act, ISO 42001, NIST AI RMF) presumes records an independent party can check. We present NovaFabric, producing audit-grade execution evidence: provider-neutral, tamper-evident, replayable, shareable. It records an agent run, without modifying agent logic, into a portable Run Capsule (fifteen-entity schema), sealed with a holistic DSSE signature, RFC 3161 timestamp, Merkle log and redaction attestation. Sealed runs are re-executable under a four-mode replay protocol and exportable as an Evidence Bundle for third-party verification with stock tooling (specified, not evaluated). The contribution is integration, not new cryptography: OpenTelemetry, DSSE/in-toto and W3C PROV. We evaluate eight research questions at measured scope. Mocked replay serves every model response from the capsule (no live model call, 10/10) but is offline w.r.t. models, not the network; only 2/10 tool-using workloads completed; the gap is missing tool-response substitution. Tampering is rejected across three tested classes. Declared-stream completeness is 0.652 (95% CI +/-0.064, ten scenarios). A repaired rule pack redacts 14/14 credential types, preserving 9/9 decoys; diff localises 140/140 mutations. Blast-radius queries: 45.5ms p99 over 10M edges (3.3x faster than a columnar baseline), 167.9ms over 100M (1 client, n=30). A 314-machine, ten-region run finds capsule REST ingest lossless but capped at 61.6 req/s (p99 26.8s) by per-worker serialisation. Six defects found in NovaFabric and its evaluation corpus: four fixed, one withdrawn, one open. Verification is conditional on a stated trusted computing base.
+DO  - 10.48550/arXiv.2609.12582
+UR  - https://www.semanticscholar.org/paper/ec3075bd494375f80c4a38a199e8d9c09d831c37
+ER  - 
+
+TY  - JOUR
+TI  - A Low-Latency Semantic State Estimator using Latent Predictive Learning for Dynamic Network Monitoring and Orchestration
+AU  - Hari Madhukumar
+AU  - Hai-Yuan Li
+AU  - Xiao-Lan Liu
+AU  - Andy Corston-Petrie
+AU  - D. Simeonidou
+PY  - 2026
+T2  - arXiv.org
+AB  - Closed-loop network monitoring and orchestration increasingly require semantic interpretations of live telemetry beyond raw counter collection. However, dynamic cloud-edge environments change both the active node set and the monitoring query at runtime, while control loops demand bounded millisecond-scale responses. We introduce a latent predictive state estimator (LPSE) for dynamic network monitoring and orchestration, built on latent predictive learning over streaming telemetry. The framework converts variable-cardinality node telemetry into topology-adaptive temporal representations, fuses them with monitoring questions, and returns bounded answers from a semantic codebook instead of autoregressive text generation. This design enables fixed-cost, single-pass inference while preserving semantic interpretability. By operating on permutation-invariant, slot-routed node representations keyed by stable identity, the model maintains a fixed input space and generalizes to node addition, removal, and reordering without retraining. Experimental results on a multi-node Kubernetes cluster show semantic prediction accuracy of 87.13% at approximately 72x lower mean inference latency compared to the lowest latency LLM tested.
+DO  - 10.48550/arXiv.2606.08869
+UR  - https://www.semanticscholar.org/paper/ec39871c4b48001ed19762dfc4d4e9d8a01e4130
+ER  - 
+
+TY  - JOUR
+TI  - МЕТОД ТА ПРОГРАМНИЙ ЗАСІБ РОЗПІЗНАВАННЯ ТА АНАЛІЗУ ОБ’ЄКТІВ НА ВІДЕО
+AU  - I. Nikolaiev
+AU  - Ю. О. Олійник
+PY  - 2026
+T2  - Systems and Technologies
+AB  - The modern scientific community is paying significant attention to the automation of video analytics. Traditional methods based on convolutional neural networks (CNNs), such as Faster R-CNN, demonstrate high accuracy but have limited processing speed for real-time streams. In contrast, single-stage algorithms in the YOLO family achieve the required performance. Research in object tracking (Tracking-by-Detection) highlights DeepSORT and ByteTrack as the most effective algorithms for associating detections across frames. The application of multimodal vision-language models (VLMs) opens up new possibilities for semantic scene description, although their implementation in high-load systems is hindered by computational complexity. Additionally, multidimensional data analysis (OLAP) technologies are considered, specifically the SurvCube and VideoCube models, which integrate video processing results into structured cubes; however, they often offer limited flexibility for creating new semantic hierarchies.
+The objective of the research is to increase the analysis speed of ultra-large video datasets by developing a method and software tool for the automated extraction of structured data and its subsequent integration into a multidimensional OLAP model that supports parallel processing and semantic information enrichment.
+A method for cascaded video data processing is proposed, combining rapid object detection with the YOLOv26m architecture and dynamic semantic scene enrichment using the Moondream2 multimodal model. During the preprocessing stage, metadata extraction (coordinates, time) and load optimization are performed by downsampling the frame rate to 2–5 frames per second. The YOLOv26m model is used for object detection and classification, achieving an mAP50 of 0.814 at 81.03 FPS. Tracking is implemented by assigning a unique object_id, which minimizes data redundancy. Semantic context enrichment (landscape type, events) is carried out by the multimodal Moondream2 model using text prompts, allowing the system to adapt to new scenarios without retraining the network. The data is integrated into a multidimensional OLAP model using a star schema, where the dimensions are time, space, object type, environment, and event type. The software features a microservices architecture utilizing a message broker (RabbitMQ/AMQP) for asynchronous communication between the detection and semantic analysis clusters.
+In the course of this work, a scalable software complex was developed that successfully transforms unstructured video streams into the format of analytical cubes. It was experimentally confirmed that the use of the Moondream2 model provides the best balance between description quality (METEOR: 25.73) and processing speed (0.422 s/frame). Scalability testing demonstrated the architecture's capability for linear speedup: increasing the number of parallel workers to 10 reduced the total video dataset processing time by a factor of 8.95. The proposed solution is effective for high-load monitoring systems and rapid decision-making based on deep analytics.
+DO  - 10.34185/1562-9945-3-164-2026-14
+UR  - https://www.semanticscholar.org/paper/f20a1c1756f99d0a15e75b4daf333f2d73af3ee8
+ER  - 
+
+TY  - CONF
+TI  - Testing Virtual Network Functions Auto-Scaling using Open-Source Management and Orchestration
+AU  - Atiq Ur Rehman
+AU  - R. Aguiar
+AU  - Paulo Barraca
+PY  - 2021
+T2  - 2021 Telecoms Conference (ConfTELE)
+AB  - Recently, the open-source management and orchestration (OSM) platform has attracted significant interest from academia and industry, potentially providing network function virtualization (NFV) management and orchestration solutions for European Telecommunications Standards Institute (ETSI) compliant NFV implementations. OSM has a built-in monitoring module (MON), a policy-management module (POL), and a Prometheus time-series database for metrics collection, which are the main components of ensuring service assurance in OSM. In this work, auto-scaling testing is performed with OSM after instantiating network service using the OSM community-developed virtual network functions (VNFs) and the Grafana tool for data visualization. The Prometheus database collects the metrics from the MON exporter, and scaling actions are defined in POL. Finally, we performed auto-scaling testing and demonstrated the results using the Grafana dashboard. The results showed that the auto-scaling policy was automated successfully after the virtual infrastructure manager (VIM) and VNF metrics triggered threshold violation alarms (already defined) and scaling actions were performed successfully as defined in POL.
+DO  - 10.1109/ConfTELE50222.2021.9435471
+UR  - https://www.semanticscholar.org/paper/f39d3f18d322708f2190e147362e1a12a2a23fca
+ER  - 
+
+TY  - CONF
+TI  - Design and Implementation of a Containerized Multi-Platform Monitoring Framework Using Open-Source Technologies
+AU  - S. Jadhav
+AU  - Harsh Agarwal
+AU  - P. Kumar
+AU  - Sarin Deore
+PY  - 2026
+T2  - International Conference on Nascent Technologies in Engineering
+AB  - In the contemporary landscape of distributed computing, infrastructure observability has become a critical requirement for maintaining system reliability. Traditional monitoring solutions often suffer from high resource overhead, vendor lockin, and an inability to scale effectively in hybrid environments consisting of both Windows and Linux subsystems. This research proposes a novel, lightweight, and containerized monitoring framework that orchestrates VictoriaMetrics, OpenTelemetry, and Grafana to address these limitations. The system leverages the OpenTelemetry Collector to aggregate metrics from heterogeneous sources, utilizing a push-based architecture that decouples ingestion from storage. Empirical analysis was conducted on a testbed simulating high-cardinality production workloads. The results demonstrate that the proposed architecture achieves a 30% reduction in query latency and a 20.7% improvement in storage compression compared to standard Prometheus deployments. Furthermore, the system exhibited linear scalability up to 15,000 active time series while maintaining a memory footprint under 600 MB. This paper details the complete implementation strategy, configuration logic, and performance benchmarks, offering a reproducible model for cost-effective, enterprise-grade observability.
+DO  - 10.1109/ICNTE66387.2026.11437499
+UR  - https://www.semanticscholar.org/paper/f8a9330a0f30d79171e523e9798224d09f262376
+ER  - 
+
+TY  - JOUR
+TI  - Research of Benchmarking and Selection for TSDB
+AU  - Feng Ye
+AU  - Zi-Hao Liu
+AU  - Songjie Zhu
+AU  - Peng Zhang
+AU  - Yong Chen
+PY  - 2019
+T2  - International Conference on Algorithms and Architectures for Parallel Processing
+DO  - 10.1007/978-3-030-38961-1_54
+UR  - https://www.semanticscholar.org/paper/fdaa254e7e237caaa3ca3837c46793c803a5dcba
+ER  - 
+

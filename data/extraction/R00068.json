@@ -1,0 +1,37 @@
+{
+  "id": "R00068",
+  "bib": {
+    "authors": "Biman Barua; M. Shamim Kaiser",
+    "title": "Enhancing Resilience and Scalability in Travel Booking Systems: A Microservices Approach to Fault Tolerance, Load Balancing, and Service Discovery",
+    "venue": "NR",
+    "year": "NR (no year printed in the PDF; record label says 2024)",
+    "volume_issue_pages": "NR",
+    "doi": "NR"
+  },
+  "study_type": "conceptual framework",
+  "context": "Airline reservation / travel booking system built from microservices (Flight Search, Booking, Payment, Notification, Hotel services) that depend on external airline APIs and payment gateways (p.6). Tools named: Netflix Hystrix, Resilience4j or Kubernetes features for circuit breakers (p.7); Netflix Eureka, Consul and Kubernetes DNS for service discovery (p.2, p.11); NGINX and HAProxy mentioned only as server-side load balancers that the approach does not use (p.10). The only concrete scale given is an illustrative example of 3 Flight Search instances (A, B, C) (p.5, p.14). No testbed, no service mesh (Istio, Linkerd, Envoy, Cilium) and no deployment scale are reported.",
+  "strands": ["S-ISO"],
+  "rq1_signals": "Only health checks: liveness, readiness and startup checks exposed through health endpoints (/healthz, /readiness) (p.4-5). The service registry polls each instance every ten seconds in an example, and the load balancer removes unhealthy instances (p.5-6). The circuit breaker counts failures per service call (p.7). 'Real-time monitoring' is mentioned with no signals or tools named (p.1, p.15). No metrics, access logs, traces, eBPF or mesh telemetry. The attribution unit is the service instance (p.5). Otherwise NR.",
+  "rq2_isolation": "Containment is framed as stopping failures in external dependencies (flight APIs, payment gateways) from propagating, using circuit breakers, retries, bulkheads and fallbacks to 'contain the failure within a predetermined boundary' (p.2, p.4). The circuit breaker uses Closed, Open and Half-Open states, e.g. requestVolumeThreshold=5, errorThresholdPercentage=50, sleepWindow=10000 ms for Payment and 10/40%/5000 ms for Flight Search (p.7-8). Reported results: a '60% reduction in the propagation of failures', '99.95% uptime', and a further '50% decrease of Downtime' from health checks (p.15; abstract p.1; p.16). No definition of propagation or blast radius, no metric definition, no fault injection and no measurement method are reported. The 99.95% uptime figure also appears in the literature review, attributed to [22] (p.3).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR",
+  "evaluation": "None reported (conceptual). Section 7 'Results' gives percentage improvements over monolithic architectures (40% scalability, 30% more concurrent users, 60% less failure propagation, 99.95% uptime, 35% from Round-Robin, 50% less downtime). No experimental setup, workload, baseline system, measurement procedure or data is described (p.15-16).",
+  "key_findings": [
+    "Claims the Circuit Breaker Pattern cut failure propagation by 60% and allowed 99.95% uptime under external API or payment-gateway failures, with no method reported (p.1, p.15, p.16).",
+    "Claims Round-Robin client-side load balancing improved performance by 35% (p.1, p.15, p.16).",
+    "Claims the microservices architecture gave 40% higher scalability, 30% more concurrent users and 50% less downtime than a monolith (p.1, p.15, p.16).",
+    "Describes health checks (liveness, readiness, startup) through the service registry and load balancer as a way to remove failing instances before users are affected; proposes Least Connections, weighted round robin and ML-based fault prediction as future work (p.4-6, p.16)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "partly",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "no",
+    "Q4_empirical_evaluation": "no",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "Numbers without method: all quantitative results (60%, 99.95%, 35%, 40%, 30%, 50%) are stated with no experiment, workload or baseline (p.15-16). The 99.95% uptime figure is attributed to prior work [22] in the literature review (p.3) and then reported as the paper's own result (p.15). Many citations look unrelated to the claims they support, several of them author self-citations: e.g. [2] teacher-evaluation data cited for load management (p.2), [4] m-commerce in Bangladesh cited for isolating failed services (p.2), [10] IoT car-accident framework cited for microservice challenges (p.2), [14] cloud information leakage cited for external APIs (p.2), [16] storage metadata management cited for service discovery (p.2), [27] Bangla POS tagging cited for microservice security (p.4). Several references are incomplete, with no volume or pages (e.g. [18]-[20], [22], [24], [25], [28]; p.17-18). Section numbering is inconsistent (p.5-6)."
+  }
+}

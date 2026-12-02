@@ -1,0 +1,37 @@
+{
+  "id": "R00688",
+  "bib": {
+    "authors": "Gaurav Shekhar",
+    "title": "Microservices Design Patterns for Cloud Architecture",
+    "venue": "SSRG International Journal of Computer Science and Engineering (IJCSE)",
+    "year": "2024",
+    "volume_issue_pages": "Volume 11 Issue 9, 1-7",
+    "doi": "10.14445/23488387/IJCSE-V11I9P101"
+  },
+  "study_type": "experiment",
+  "context": "A 'sample application' implementing Circuit Breaker, Bulkhead, Retry, Timeout and Fallback patterns, 'deployed on a cloud platform' (provider not named) and tested in a 'controlled environment with simulated failures and varying loads' (p.3). Bulkhead used 'container orchestration features' for resource isolation (p.3); Kubernetes is mentioned only as an example option (p.3). Circuit breaker built with 'a library like Hystrix' (p.3). No service mesh (Istio/Linkerd/Envoy/Cilium) is mentioned. Number of services, scale and workload are NR.",
+  "strands": ["S-ISO"],
+  "rq1_signals": "Response time, error rate and system resource usage were collected with 'cloud-based monitoring tools and logging frameworks' (p.3); also distributed tracing and log aggregation, shown with Prometheus, Grafana and ELK Stack (p.4). Results are reported only at whole-application level ('system availability', 'operation success rate'); no per-service, per-pod or per-edge attribution unit is stated (p.4-5). No mesh counters or eBPF.",
+  "rq2_isolation": "Isolation is described in qualitative terms only: the Bulkhead pattern 'isolates different parts of a system to prevent a single point of failure from affecting the entire system' using 'separate thread pools, database connections, or network resources' (p.3), and in the experiment 'separate thread pools for different services' (p.3). Circuit Breaker is said to prevent cascading failures (p.2-3, p.5). Method: simulated failures, varying loads and chaos engineering ('introduce random failures') (p.3). No blast-radius or propagation metric is defined. Results printed (Table 2, p.5): response time 500 ms -> 350 ms (30%); error rate 12% -> 5% (58%); system availability 85% -> 95% (10%); operation success rate 70% -> 85% (21%). The text credits the availability gain to Bulkhead 'containing failures' (p.5) and the error-rate drop to Circuit Breaker (p.5). Fallback: no number reported (p.6-7).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR",
+  "evaluation": "Before/after comparison of one sample application with the five resilience patterns, run under simulated service failures, high load, resource contention and chaos-engineering random failures (p.3). Metrics: response time, error rate, availability and operation success rate (p.4-5). Workload, failure types, number of runs, duration and statistical method are NR. Fig. 2 shows error rate over 'Month 1' to 'Month 5' with no observation period described in the method (p.6).",
+  "key_findings": [
+    "Circuit Breaker is reported to cut the error rate by 58% (12% -> 5%) (p.5).",
+    "Bulkhead is reported to raise system availability from 85% to 95% by containing failures (p.5).",
+    "Retry with exponential backoff is reported to improve the operation success rate by 21% (70% -> 85%) (p.5-6).",
+    "Timeout is reported to cut response time from 500 ms to 350 ms (30%); Fallback is said to keep essential functionality but is not quantified (p.6-7)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "partly",
+    "Q2_context_described": "no",
+    "Q3_method_reproducible": "no",
+    "Q4_empirical_evaluation": "partly",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "no",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "yes",
+    "integrity_flags": "Numbers reported without a method. Table 2 gives one before/after aggregate for the whole application, yet each figure is attributed to a single pattern; no workload, runs or variance are given (p.3, p.5). Percentage improvements are computed inconsistently: 85->95% availability is reported as 10% (percentage points), while the other figures are relative changes (p.5). Fig. 2 introduces a monthly time series ('Month 1-5') that the method does not describe (p.6). Many works cited in the Literature Survey (e.g., Hyslop 2014; Niemeyer 2013; Lehman 2018; Schmidt & Stal 2016; Hochschild & Murphy 2019; Kim & Debroy 2018; Bertoli & Hellerstein 2018) do not appear in the 9-item reference list (p.1-2, p.7). The cloud platform and tools are named only loosely ('a library like Hystrix') (p.3)."
+  }
+}

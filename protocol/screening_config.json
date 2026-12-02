@@ -1,0 +1,163 @@
+{
+  "review_title": "SLR: network observability, isolation and blast radius in service-mesh microservice architectures",
+  "status": "v1.0 confirmed 2026-11-27",
+  "exclusion_codes": [
+    {
+      "code": "E1",
+      "short": "publication type",
+      "label": "Publication type (secondary study/survey/review, editorial, front matter, keynote, tutorial, poster/abstract, thesis, book, patent, erratum)"
+    },
+    {
+      "code": "E2",
+      "short": "off-domain",
+      "label": "Not computing (biology, medicine, materials, vehicles, diplomacy, etc.)"
+    },
+    {
+      "code": "E3",
+      "short": "context",
+      "label": "Computing, but not a microservice / service-mesh / container-orchestrated / cloud-native distributed software system"
+    },
+    {
+      "code": "E4",
+      "short": "concept",
+      "label": "None of S-OBS (mesh/network observability), S-ISO (isolation/containment/blast radius), S-CARD (telemetry cardinality/storage), S-BIZ (telemetry export to data lake/warehouse/OLAP or business use) is a central subject"
+    },
+    {
+      "code": "E9",
+      "short": "other",
+      "label": "Other (explained)"
+    }
+  ],
+  "ft_exclusion_codes": [
+    {
+      "code": "E1",
+      "short": "publication type",
+      "label": "Publication type (secondary study/survey/review, editorial, front matter, keynote, tutorial, poster/abstract, thesis, book, patent, erratum)"
+    },
+    {
+      "code": "E2",
+      "short": "off-domain",
+      "label": "Not computing"
+    },
+    {
+      "code": "E3",
+      "short": "context",
+      "label": "Not a microservice / service-mesh / cloud-native distributed software system"
+    },
+    {
+      "code": "E4",
+      "short": "concept",
+      "label": "None of S-OBS (mesh/network observability), S-ISO (isolation/containment/blast radius), S-CARD (telemetry cardinality/storage), S-BIZ (telemetry export to data lake/warehouse/OLAP or business use) is a central subject"
+    },
+    {
+      "code": "E5",
+      "short": "no RQ evidence",
+      "label": "No mechanism, metric, measurement or evaluation answering any RQ"
+    },
+    {
+      "code": "E6",
+      "short": "language",
+      "label": "Full text not in English"
+    },
+    {
+      "code": "E7",
+      "short": "superseded",
+      "label": "Shorter or superseded version of an included report"
+    },
+    {
+      "code": "E8",
+      "short": "length",
+      "label": "Under 4 pages of content"
+    },
+    {
+      "code": "E9",
+      "short": "other",
+      "label": "Other (explained)"
+    }
+  ],
+  "core_criteria": [
+    "microservice / service-mesh / cloud-native distributed software system",
+    "mesh or network observability, isolation/containment/blast radius, telemetry cardinality/storage, or telemetry export/business use as a central subject"
+  ],
+  "personas": {
+    "A": "You are REVIEWER A, a cloud-native systems and site-reliability engineering researcher with expertise in service meshes (Istio, Envoy, Linkerd), Kubernetes, observability (metrics, logs, traces, OpenTelemetry) and resilience patterns (bulkheads, cell-based architecture, fault injection), and telemetry data pipelines into data lakes, warehouses and OLAP stores.",
+    "B": "You are REVIEWER B, a software-engineering systematic-review methodologist experienced in Kitchenham-style SLRs and PRISMA 2020, who applies eligibility criteria literally and in the stated order."
+  },
+  "conflict_policy": "adjudicate",
+  "qc": {
+    "near_miss": {
+      "context": [
+        "microservic",
+        "service[ -]mesh",
+        "\\bistio\\b",
+        "\\benvoy\\b",
+        "linkerd",
+        "sidecar",
+        "kubernetes",
+        "\\bk8s\\b",
+        "cloud[ -]native",
+        "cilium"
+      ],
+      "concept": [
+        "observab",
+        "telemetr",
+        "tracing",
+        "monitor",
+        "\\bmetric",
+        "isolat",
+        "bulkhead",
+        "blast radius",
+        "contain",
+        "cell[ -]based",
+        "propagat",
+        "cascad",
+        "cardinalit",
+        "fault domain",
+        "shuffle shard",
+        "data lake",
+        "lakehouse",
+        "data warehouse",
+        "\\bolap\\b",
+        "business (metric|observab|intelligence|kpi)",
+        "chargeback",
+        "showback",
+        "finops"
+      ]
+    },
+    "random_exclusion_sample": 100,
+    "random_seed": 2026,
+    "policy": "advance"
+  },
+  "seeds": [],
+  "languages_allowed": [
+    "English"
+  ],
+  "models": {
+    "A": "sonnet",
+    "B": "sonnet",
+    "ADJ": "opus",
+    "QC": "opus",
+    "FTA": "opus",
+    "FTB": "opus",
+    "FTADJ": "opus"
+  },
+  "model_labels": {
+    "A": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+    "B": "Claude Sonnet 5.5 (claude-sonnet-5-5)",
+    "ADJ": "Claude Opus 5.5 (claude-opus-5-5)",
+    "QC": "Claude Opus 5.5 (claude-opus-5-5)",
+    "FTA": "Claude Opus 5.5 (claude-opus-5-5)",
+    "FTB": "Claude Opus 5.5 (claude-opus-5-5)",
+    "FTADJ": "Claude Opus 5.5 (claude-opus-5-5)"
+  },
+  "agent_type": "screening-reviewer-agent",
+  "batching": {
+    "max_records": 50,
+    "max_chars": 90000,
+    "wrap": 150
+  },
+  "dedup": {
+    "doi_title_guard": true
+  },
+  "seeds_note": "No academic seed studies known to the review team (answer of 2026-11-27); pilot relies on conflict review and team labels."
+}

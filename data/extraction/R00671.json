@@ -1,0 +1,37 @@
+{
+  "id": "R00671",
+  "bib": {
+    "authors": "Hima Bindu Yanala",
+    "title": "Package-Centric Fulfillment Orchestration in Live Commerce: An Event-Driven Microservices Architecture",
+    "venue": "International Journal of Engineering, Science and Information Technology",
+    "year": "2026",
+    "volume_issue_pages": "Volume 6, No. 1 (2026) pp. 413-419",
+    "doi": "https://doi.org/10.52088/ijesty.v6i1.2060"
+  },
+  "study_type": "technique proposal",
+  "context": "Live-commerce (live-streaming e-commerce) multi-seller fulfilment domain; proposed architecture of six bounded microservices (Package, Seller, Inventory, Carrier Integration, Payment, Notification) coordinating through a single Apache Kafka topic 'package-events' partitioned by package identifier, with outbox pattern, idempotent consumer registries, circuit breaker at Carrier Integration, dead-letter queue for notifications, and a choreography-based saga (p.1-4). No deployed testbed, platform (Kubernetes/service mesh) or scale is reported; the paper states empirical throughput measurement 'requires a deployed implementation' (p.5) and empirical validation is absent (p.7).",
+  "strands": ["S-ISO"],
+  "rq1_signals": "NR (no telemetry signals collected). Only a design-level discussion: Package Service state machine is directly queryable; full per-package event history can be reconstructed from the package-events Kafka topic with sufficient retention; a CQRS read model subscribing to the topic would provide real-time saga visibility; operational tooling that indexes the Kafka event stream per package identifier is suggested (p.6). NotificationFailed events are logged (p.5-6).",
+  "rq2_isolation": "Isolation is defined structurally: the package aggregate (one seller, one carrier assignment, one set of inventory items, one payment capture, one delivery notification) is the consistency boundary and the package identifier is the saga correlation key and 'failure-isolation scope'; a failed package's compensation chain does not affect sibling packages in the same order (p.2-3). Measured via scenario-based analysis (no fault injection or runtime experiment) with three criteria: (a) compensation scope = set of services and event hops needed to return to a consistent state, (b) state preservation guarantee = uninvolved services keep state unchanged, (c) idempotency safety under Kafka at-least-once delivery (p.5). Printed results: inventory exhaustion 2 event hops / 2 services (Package, Notification) (p.5); carrier rejection 3 hops / 3 services (Package, Inventory, Notification) (p.6); payment failure 5 hops / 4 services (Package, Inventory, Carrier Integration, Notification) (p.6); notification delivery loss 0 hops, DISPATCHED state preserved, handled via dead-letter queue, described as reducing 'the blast radius of notification infrastructure failures' (p.6). In all scenarios other packages of the same order are stated to be unaffected (p.5-6). Table 1 contrasts failure isolation scope 'Single package' vs 'Entire order' for order-centric designs (p.5).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "Partly, at design level only: the isolation unit (package) is used as the Kafka partition key and saga correlation key - 'Partition-by-package-identifier ensures that all events for a given package are routed to the same Kafka partition' (p.3); 'the package identifier serves as a saga correlation key and a failure-isolation scope' (p.2); suggests 'operational tooling that indexes the Kafka event stream per package identifier' (p.6). No telemetry is labelled with the unit and no traffic/errors crossing the boundary are measured.",
+  "rq5_export_business": "NR",
+  "evaluation": "Scenario-based architectural analysis of four failure scenarios (inventory exhaustion, carrier rejection, payment failure, notification delivery loss) against compensation scope, state preservation guarantee and idempotency safety; no implementation, workload or measurements. Performance figures from Reddy et al. [16] (~25% lower inter-service latency, up to 40% faster processing) are cited only as future benchmark targets (p.5). Author states findings are design-level, not measured outcomes (p.7).",
+  "key_findings": [
+    "All four failure scenarios have explicit compensating paths, with compensation confined to the affected package rather than propagating to unrelated packages or sellers (p.1, p.5-6).",
+    "Compensation scope ranges from 0 event hops (notification loss) to 2 (inventory exhaustion), 3 (carrier rejection) and 5 hops involving 4 services (payment failure) (p.5-6).",
+    "Treating notification delivery loss as non-critical with dead-letter-queue retry keeps notification infrastructure failures out of the fulfilment state machine, reducing their blast radius (p.6).",
+    "Choreography trades direct saga observability for no central coordinator; the gap can be closed by a CQRS read model or per-package indexing of the Kafka event stream (p.4, p.6)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "no",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "yes",
+    "integrity_flags": "Abstract says the architecture 'is implemented as six bounded microservices' (p.1) but no implementation is reported and empirical measurement is said to require a deployed implementation (p.5, p.7); external performance numbers from a different system [16] are presented as a baseline/targets (p.2, p.5); in-text attribution of [6] to 'Aneesh Kumar and Rastogi' does not match the reference list (Sundareswaran & Rastogi) (p.2, p.7); many literature-review sentences lack subjects and some text is garbled (e.g. '(eventide, packaged)' keys, 'despite the reduced cost per event thanks to...') (p.2, p.4, p.6); several cited sources are low-visibility journals."
+  }
+}

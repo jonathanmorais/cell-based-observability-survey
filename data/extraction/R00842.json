@@ -1,0 +1,37 @@
+{
+  "id": "R00842",
+  "bib": {
+    "authors": "Mohankumar Ganesan",
+    "title": "Circuit Breaker Pattern in Modern Distributed Systems: Implementation, Monitoring, and Best Practices",
+    "venue": "International Journal of Research and Applied Innovations (IJRAI)",
+    "year": "2026",
+    "volume_issue_pages": "Volume 9, Issue 1, January-February 2026, pp. 13580-13589",
+    "doi": "10.15662/IJRAI.2026.0901011"
+  },
+  "study_type": "experiment",
+  "context": "A microservice application the authors built and ran in a containerized setup with 'container orchestration' (platform not named). It has several interdependent services connected by synchronous API calls: one downstream dependency and upstream clients, with circuit breakers at the service-to-service communication layer (p.4). No Kubernetes, Istio, Linkerd, Envoy or other named platform, tool, library, number of services, or hardware scale is reported (p.4). Service meshes appear only in the related work (p.2-3).",
+  "strands": ["S-ISO"],
+  "rq1_signals": "'Automated monitoring tools' (not named) collect average and percentile response latency, request success rate, error rate, throughput, circuit breaker trip count, time spent in the open state, and mean time to recover after the fault is cleared. Each metric is recorded at specific intervals (interval not given) and stored for analysis (p.4). Failure-rate windows and timeout cases are also monitored (p.4). Circuit breaker state (closed/open/half-open) is recorded (p.4) and kept continuously (p.6). Attribution unit: implicitly the upstream/downstream service, but no labeling scheme is described. No traces, access logs, eBPF or mesh counters are used (p.4). The related work says breaker metrics should be correlated with service-level metrics and that dashboards and state-transition alerts help (p.3).",
+  "rq2_isolation": "Isolation means the circuit breaker preventing cascading failure: it blocks requests to a failing downstream service once a failure threshold is crossed (p.1, p.2, p.5). Method: controlled fault injection (added latency, service unavailability, partial timeouts) in the downstream service, applied step by step from normal to failure and back (p.4). Load is fixed-rate and variable-burst, and runs are repeated (number not stated) (p.4). Three configurations are compared: no breaker, static thresholds, adaptive thresholds (p.4). Recovery time is defined as the time from fault removal to stable behavior, judged by normal latency and success rate (p.7). Results under sustained failure (Table 1, p.5), no CB / static / adaptive: avg latency 1840 / 920 / 640 ms; p95 3950 / 1760 / 1120 ms; success 62.3 / 81.7 / 91.4 %; throughput 410 / 690 / 860 req/s. Breaker state statistics (Table 2, p.6), static / adaptive: avg open-state duration 46.2 / 21.8 s; open transitions per hour 7.4 / 3.1; false-positive trips 18.6 / 6.2 %; successful half-open recovery 71.5 / 89.3 %. Recovery (Table 3, p.7), no CB / static / adaptive: MTTR 178 / 92 / 48 s; post-recovery error rate 12.4 / 6.8 / 2.1 %; latency stabilization 145 / 74 / 39 s. Under burst traffic without breakers, failure rates had a long-tailed distribution; adaptive breakers narrowed it and cut high failure outliers (histogram described in text, p.8).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No",
+  "rq5_export_business": "NR",
+  "evaluation": "System-level experiment comparing no / static / adaptive circuit breakers under injected downstream faults (latency, unavailability, partial timeouts). Workloads: fixed-rate, variable-burst, steady, burst and mixed patterns (p.4, p.8). Analysis: descriptive statistics (mean, median, standard deviation), percentage change against the no-breaker baseline, and trend analysis (p.4). Results are given in Tables 1-3 (p.5-7) and figures. The figures are embedded images that could not be viewed with the tools available, so their content was taken only from the surrounding text (p.5-9).",
+  "key_findings": [
+    "With no circuit breaker, sustained downstream failure caused thread-pool and timeout cascades: avg latency 1840 ms, success 62.3%, throughput 410 req/s. Adaptive breakers gave 640 ms, 91.4% and 860 req/s (p.5).",
+    "Adaptive breakers cut false-positive trips from 18.6% to 6.2% and open transitions per hour from 7.4 to 3.1 compared with static breakers, and raised successful half-open recovery from 71.5% to 89.3% (p.6).",
+    "Mean time to recovery was 178 s (no CB), 92 s (static) and 48 s (adaptive); post-recovery error rate was 12.4%, 6.8% and 2.1% (p.7).",
+    "Static fixed thresholds and fixed cooldowns caused breakers to trip too early or too late, and left breakers open after the downstream service had recovered; sliding-window dynamic thresholds avoided this (p.5, p.6, p.7)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "no",
+    "Q3_method_reproducible": "no",
+    "Q4_empirical_evaluation": "partly",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "(1) Numbers without method: the testbed, platform, tools, service count, threshold values, adaptive algorithm, fault magnitudes, load rates and number of repetitions are not reported (p.4). Tables give single values with no SD or dispersion, although SD is stated as computed (p.4-7). (2) Summary claims contradict the tables: 'increase in the throughput by an order of magnitude' (p.5), but Table 1 shows 410 to 860 req/s (about 2.1x). 'decreased by a factor of around 73 the mean time to recovery' (p.8), but Table 3 shows 178 s to 48 s (about a 73% reduction, not a factor of 73). (3) Garbled description of the conditions: 'no circuit breaker with a static circuit breaker, and a no circuit breaker with an adaptive circuit breaker' (p.5). (4) Validity is covered only by a short 'Validity and Reliability' paragraph; no limitations are discussed (p.4). (5) Venue: the journal calls itself 'Peer-Reviewed' with a short revision-to-acceptance timeline (revision 10 Feb, accepted 14 Feb, published 18 Feb 2026) (p.1). Peer-review status is unclear. (6) Some references are preprints, SSRN or low-visibility venues; reference [10] is cited for service-mesh and SRE claims but is a 2019 'pattern-driven architecture for API environments' paper (p.2-3, p.9-10). (7) Figures referenced in the text (e.g. the failure-rate histogram, p.8) could not be inspected."
+  }
+}

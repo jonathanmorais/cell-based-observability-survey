@@ -1,0 +1,37 @@
+{
+  "id": "R00705",
+  "bib": {
+    "authors": "Natallia Kalivoshka",
+    "title": "Resilience Engineering for Critical Banking Integrations: A Layered Framework for Safe Degradation and Fault Localization",
+    "venue": "Universal Library of Business and Economics",
+    "year": "2026",
+    "volume_issue_pages": "Volume 3, Issue 1, pp. 145-152",
+    "doi": "10.70315/uloap.ulbec.2026.0301018"
+  },
+  "study_type": "conceptual framework",
+  "context": "Critical banking integration circuits (distributed microservices connecting core banking, payment gateways and external regulatory platforms); applied context is the Bank of Russia digital ruble (CBDC) pilot with 13 systemically important banks, under GOST TLS / mutual TLS and auditability constraints. No testbed, benchmark app or platform (Kubernetes, Istio, Linkerd, Envoy, Cilium) is named, and no deployment scale is reported beyond 'a single payment operation may traverse eight or more internal microservices'. Method is a literature synthesis of 20 primary sources plus a qualitative case study (p.2, p.5, p.6)",
+  "strands": ["S-OBS", "S-ISO"],
+  "rq1_signals": "Three pillars: structured logs with mandatory fields (correlation identifier, operation type, service name, error code, latency value, operational context; no personal data) (p.5); metrics (error rates, P99 latency, retry counts, circuit breaker state transitions, thread pool saturation) used as AIOps leading indicators (p.5); distributed tracing through OpenTelemetry-compatible instrumentation, with the ITRS Distributed Tracing release mentioned (p.5). Certificate expiry/rotation monitoring and SLI metrics with error-budget alerts (p.6). Attribution units: service name, correlation ID per operation, individual endpoint, BIRM architectural layer, internal vs. external failure domain (p.3-p.7). AIOps: time-series anomaly detection, incident clustering, root cause ranking (p.5). No mesh counters or eBPF.",
+  "rq2_isolation": "Isolation is defined through patterns: circuit breaker (Closed/Open/Half-Open; prevents retry storms), bulkhead (dedicated thread pools, connection pools and queue capacity per critical integration flow, e.g. separate pools for payment and non-payment flows), idempotent retry with exponential backoff and jitter, timeout enforcement, and fallback/graceful degradation (p.4). Blast radius is discussed qualitatively: circuit breakers should be scoped per endpoint rather than per service to avoid over-broad blast radius (p.4, p.7). Figures quoted from the literature and not measured by the author: cascading failures account for >60% of downtime without isolation patterns (p.1, p.2); circuit breakers 'reduce total failure blast radius by preventing resource thread exhaustion in 73% of documented cascade events' (p.4); Table 2 effects: circuit breaker error rate -58%, bulkhead availability +10%, idempotent retry success rate +21%, timeout response time -12.4% (p.4); Table 1 cascade rate by maturity level: >60%, 45%, 28%, 12%, <8% (full BIRM) (p.3). There is no fault injection and no measurement by the author.",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "Yes, conceptually, at the internal/external failure-domain boundary. Table 3 gives 'Fault localization across internal/external boundary ... Unambiguous attribution of failure source ... Correlated trace with boundary tagging' (p.6), and the recommendations state that 'The BIRM decision flow addresses this by requiring boundary-aware tagging in all distributed traces and explicit separation of circuit breaker state between internal and external dependency scopes' (p.7). The first decision node determines 'whether the anomaly originates within the internal microservice landscape or within the external regulatory contour' (p.4). The paper does not label telemetry by cell, shard or tenant, and it measures no cross-boundary traffic.",
+  "rq5_export_business": "NR (no export to a data lake, warehouse or OLAP system. The only business link is SLOs defined with business stakeholders, so that circuit breaker thresholds carry 'a clear business interpretation', p.7; and audit logs kept for regulatory inspection, p.5, p.6)",
+  "evaluation": "None by the author (conceptual). The framework is 'validated' only by mapping it qualitatively to the CBDC regulatory requirements in Table 3 (p.6). The quantitative tables (Table 1, Table 2) and Figure 1 are 'compiled by the author' from published sources [3, 6, 7, 9, 11, 14-16], and the Figure 4 radar chart is an author construct (p.3-p.6). There is no workload, experiment or deployment measurement, and the author lists empirical validation as future work (p.7).",
+  "key_findings": [
+    "Proposes the five-layer Banking Integration Resilience Model (BIRM): Client Channel, Integration Adapter, Resilience Control Plane, Domain Orchestration and External Regulatory Contour, plus a cross-cutting observability layer, each with explicit, non-overlapping fault localization responsibility (p.3).",
+    "Claims that structured telemetry combined with AIOps reduces MTTR from over 120 minutes to under 9 minutes (>92.5%), presented as confirming the hypothesis. However, Table 1 lists the full BIRM at <20 min MTTR and <8% cascade rate, and neither figure was measured (p.1, p.3, p.7).",
+    "Enforcing a standard log schema with correlation IDs is said to cut triage initiation time from tens of minutes to under two minutes; AIOps causal graph analysis is cited as reaching 88.2% root cause accuracy within 3.8 minutes vs 27.3% for threshold monitoring [11]; AIOps is said to reduce MTTR by 40-78% (p.5).",
+    "Recommends: telemetry standardization before patterns; pattern sequence timeout -> per-endpoint circuit breakers -> bulkheads; architecturally encoded internal/external failure domains via boundary-aware trace tagging; SLOs co-defined with business stakeholders; staged AIOps automation (p.7)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "no",
+    "Q4_empirical_evaluation": "no",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "no",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "unclear",
+    "integrity_flags": "References unrelated to the claims: [3] (a review of fault detection in Industry 4.0, Sensors) is cited for '>60% cascading failures in financial microservice environments' and for circuit breakers preventing thread exhaustion in 73% of cascade events (p.1, p.2, p.4); [5] (Dynatrace distributed tracing docs) is cited for the 'ITRS Distributed Tracing release' (p.5); [10] (Shumilova 2022, a legal paper) is cited for a pilot launched on 15 Aug 2023 with 13 banks (p.2, p.6). Numbers without method: the headline MTTR '<9 minutes' (>92.5%) is presented as an empirical result that validates the hypothesis, yet the author ran no evaluation, and the figure conflicts with Table 1's '<20' min for the full BIRM; the BIRM row in Table 1 (<20 min, <8% cascade) is attributed to [3, 9, 11] although the framework is new (p.1, p.3, p.7). The literature search reports no date range ('covering publications,') (p.2). The text refers to 'Section 3.7', but the paper has no numbered sections (p.7)."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "R00006",
+  "bib": {
+    "authors": "Anatoly A. Krasnovsky",
+    "title": "Model Discovery and Graph Simulation: A Lightweight Gateway to Chaos Engineering",
+    "venue": "NR in printed text (PDF metadata: arXiv, arXiv:2506.11176v2; Creator 'arXiv GenPDF')",
+    "year": "2025 (PDF metadata; not printed on title page)",
+    "volume_issue_pages": "NR",
+    "doi": "NR in printed text (PDF metadata: 10.48550/arXiv.2506.11176)"
+  },
+  "study_type": "technique proposal",
+  "context": "DeathStarBench Social Network benchmark; dependency graph extracted from Jaeger traces (Dependencies summary); wrk2 constant-throughput workload against the three user-facing endpoints with the canonical 1:3:6 mix; fail-stop faults at service-container granularity; two deployment modes (norepl, repl); failure fractions p_fail in {0.1,0.3,0.5,0.7,0.9}; executed as a GitHub Actions matrix of 250 jobs (p.1, p.3). Service-mesh telemetry, Kubernetes manifests and Terraform are named as possible discovery inputs but not evaluated (p.1, p.2). No orchestration platform or service mesh is named for the testbed; number of services NR.",
+  "strands": ["S-OBS", "S-ISO"],
+  "rq1_signals": "Model discovery from passive artifacts: distributed traces (OpenTelemetry/Jaeger) exposing causal call edges, service-mesh telemetry/config (L7 routing, one-hop edges), IaC/manifests (terraform graph, Kubernetes Services/selectors), API contracts/IDLs, SLO-as-Code files (p.1, p.2). Evaluated instantiation is traces-only: Jaeger's Dependencies summary converted into a typed, directed service graph (p.3). Attribution unit: service (nodes are services, replicas collapsed to one node with replica count r(v); edges u->v are blocking calls; entrypoints/endpoints tagged; per-edge provenance recorded) (p.2). Trace-derived service graphs are service-level and may blur optional vs. blocking edges (p.2). Live outcome signal: wrk2 counts of HTTP 5xx, socket errors and timeouts (p.3).",
+  "rq2_isolation": "Failure propagation is modeled as reachability: under fail-stop faults and synchronous calls a request to an entrypoint succeeds iff every required service on at least one feasible call chain is alive with >=1 live replica (p.2). Metric: endpoint availability R_model(e, p_fail) estimated by Monte Carlo (independently fail each replica with probability p_fail, SCC contraction to a DAG, BFS/DFS reachability in alive subgraph; mean and SD over N samples) (p.2). Compared against live fault-injection success rate R_live = 1 - (#HTTP 5xx + #socket errors + #timeouts)/#total requests (p.3). Results: overall Pearson r ~ 0.992; repl at p_fail=0.3 model 0.3054 vs live 0.3054, two-sample t-test p ~ 0.973 (not significant); norepl signed biases -24.4% at p_fail=0.1 and +20.7% at p_fail=0.5; all other conditions significant after Benjamini-Hochberg correction (p.3, p.4 Table 1). Biases attributed to excluded mechanisms (retries at low p_fail, cascading timeouts at high p_fail, gray failures, non-blocking edges, queueing) (p.3).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No (fail-stop faults are injected and modeled at service-container granularity with per-service replica counts; no cell/partition/shard/tenant/fault-domain label on telemetry and no boundary-crossing measurement) (p.2, p.3)",
+  "rq5_export_business": "NR (SLO-as-Code targets/error budgets are proposed as metadata to prioritize analysis and compare against model estimates, operational use only) (p.2, p.4)",
+  "evaluation": "Comparison of graph-simulation availability estimates against live chaos/fault-injection results on DeathStarBench Social Network across 2 deployment modes x 5 failure fractions; wrk2 -t 2 -c 64 -d 30s -R 300 with 1:3:6 endpoint mix; 250 GitHub Actions jobs, each running 4,500,000 graph simulations (900,000 samples per failure fraction) and 450 live measurement windows; statistics: Pearson correlation, two-sample t-tests with Benjamini-Hochberg correction (p.3, p.4). Artifact and CI scripts archived (Zenodo DOI 10.5281/zenodo.15396047) (p.3, p.5).",
+  "key_findings": [
+    "A connectivity-only model (service dependency graph plus replica counts) discovered from Jaeger traces closely tracks live fault-injection outcomes; overall Pearson r ~ 0.992 (p.3).",
+    "With replication at p_fail=0.3 the model-live difference is near zero and statistically insignificant (0.3054 vs 0.3054; t-test p ~ 0.973) (p.3, p.4).",
+    "Without replication the model shows systematic signed biases (-24.4% at p_fail=0.1, +20.7% at p_fail=0.5), significant after Benjamini-Hochberg correction, consistent with excluded mechanisms such as retries and cascading timeouts (p.3).",
+    "Model discovery is proposed as a source-agnostic CI/CD or observability-platform step to triage and reduce the scope of expensive chaos experiments and to emit continuous resilience posture signals as topology evolves (p.1, p.4)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "yes",
+    "Q5_results_quantified": "yes",
+    "Q6_threats_limitations_discussed": "partly",
+    "Q7_artifacts_available": "yes",
+    "peer_reviewed": "no (preprint)",
+    "integrity_flags": "none major; venue/DOI appear only in PDF metadata (arXiv), and the paper describes itself as work to be turned into a full paper (p.4); live fault-injection mechanism and testbed platform not described; abstract speaks of 'median error' while Table 1 reports means (p.1, p.4); mesh/IaC discovery sources are claimed but not evaluated (p.2, p.4)"
+  }
+}

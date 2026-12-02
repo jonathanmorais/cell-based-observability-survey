@@ -1,0 +1,37 @@
+{
+  "id": "R00283",
+  "bib": {
+    "authors": "Mohamed Ahmed Elmubarak Mohamed, Rania Elsheikh Hamid Ibrahim, Abulfathi Ibrahim Saleh Al-Hussaini and Hamid Basheer Almansor Adam",
+    "title": "Microservices Architecture Optimization Framework: A Dynamic Service Mesh and Automated Fault Mitigation Protocol for Scalable Cloud Software Engineering",
+    "venue": "International Journal of Science and Research Archive",
+    "year": "2026",
+    "volume_issue_pages": "21(01), 118-129",
+    "doi": "10.30574/ijsra.2026.21.1.1855"
+  },
+  "study_type": "conceptual framework",
+  "context": "Conceptual service mesh framework (MROE: Microservices Reliability and Optimization Engine) with a streamlined proxy data plane, telemetry-informed endpoint selection and localized circuit breaking; no implementation, testbed or deployment (p.1, p.2, p.11). Scope: eligible equivalent replicas of one service; does not supply sharding or geo-distributed routing (p.3, p.4). Planned evaluation names Kubernetes and mesh versions to be reported, a tuned service mesh baseline (Istio controls cited), DeathStarBench or another documented workload, and a candidate load sweep of 10,000 to 60,000 offered requests per second; no hardware or software version is assumed (p.3, p.8).",
+  "strands": ["S-ISO", "S-OBS"],
+  "rq1_signals": "Per-endpoint observations in bounded time windows of duration Delta: mean latency, error fraction (timeouts and connection failures included), queue utilization (occupancy / configured capacity), sample count and observation time; each smoothed separately by EWMA with freshness limits and minimum sample counts (p.5, p.6). Attribution unit: endpoint (replica) of a service; a normalized endpoint cost combines bounded latency, error and queue terms (p.6). Trace propagation, clock synchronization fidelity and sampling strategies are treated as core evaluation parameters (Dapper cited) (p.2). Telemetry exported for analysis is separated from local proxy decisions; aggregate observations are exported (p.5, p.6). No implemented tooling; planned measures include P50/P95/P99 latency, goodput, CPU and memory for application, proxy and control plane (p.8).",
+  "rq2_isolation": "Isolation via an endpoint-local circuit breaker (closed, open, half-open): trips when the error EWMA exceeds a threshold or both latency and queue EWMAs exceed thresholds for a configured number of consecutive windows; half-open admits bounded probes; recovery thresholds lower than trip thresholds (hysteresis) (p.6). Request-based availability = valid outcomes within deadline / all valid offered requests, degraded responses reported separately and broken down by transaction type (p.4, p.5). Planned evaluation by fault injection (process crashes, added delay, connection failures, resource saturation) at 10%, 25% and 50% of selected downstream replicas; metrics include goodput, failure rate, observed recovery time, with detection, isolation and sustained recovery times reported separately (p.8). Containment risks discussed: retry amplification, simultaneous local ejections eliminating capacity, oscillation, false ejection (p.9, p.10). No measured results; Table 5 values (e.g., failure fraction 42.80% vs 0.04%, recovery 184.50 s vs 1.12 s) are explicitly hypothetical (p.9). Cited prior results only, e.g., adaptive breaker availability 70% vs 63% static (Saleh Sedghpour et al.) (p.7).",
+  "rq3_cardinality": "NR (only bounded observation windows and EWMA summarization per endpoint; allocation rebuild cost proportional to number of replicas tracked per service; sampling named as an evaluation parameter; no storage back-end discussed) (p.2, p.5, p.6, p.10)",
+  "rq4_isolation_unit_as_dimension": "No. Telemetry is keyed per endpoint/replica; locality rings and shard-aware routing are mentioned only for ServiceRouter, and MROE 'does not supply a general sharding or geo-distributed routing solution' (p.3); multi-region extensions are deferred (p.10).",
+  "rq5_export_business": "NR (telemetry is exported for analysis separately from local decisions, but no data lake/warehouse or business use is described; business semantics appear only as success conditions for payment-like operations) (p.5, p.8)",
+  "evaluation": "none (conceptual). A reproducible evaluation protocol is proposed (tuned mesh baseline, load sweep, fault injection, ablations, 95% CIs over independent runs, artifact archiving), and hypothetical numerical scenarios (Tables 4 and 5) illustrate metric arithmetic only; they are not experiments, simulations or prototype measurements (p.8, p.9).",
+  "key_findings": [
+    "MROE is specified as a local coordination model combining EWMA-based endpoint scoring, softmax dispatch probabilities, admission control, circuit-breaker states, freshness-aware probing and application-defined fallbacks (p.6, p.10).",
+    "Request availability is defined over valid timely outcomes against all valid offered requests, with degraded outcomes and transaction types reported separately (p.4, p.5).",
+    "Published findings from other systems (e.g., MeshInsight latency +27-269%, CPU +42-163%; MeshTest 23 new bugs) are summarized but not pooled or transferred to MROE (p.7).",
+    "The authors state that no throughput, latency, availability, recovery or resource improvement is established; routing cannot create missing capacity and implementation and benchmarking are required (p.9, p.10, p.11)."
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "partly",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "no",
+    "Q5_results_quantified": "no",
+    "Q6_threats_limitations_discussed": "yes",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "yes",
+    "integrity_flags": "Hypothetical numbers in Tables 4-5 (disclosed as non-empirical, p.9); refers to 'Section 5' for evaluation specification but the paper has only 4 sections (p.7); FIRM claim cites [10] (Borg, Omega, and Kubernetes), which is unrelated to FIRM (p.2); inconsistent citation style ('Dean & Barroso, 2013' mixed with numeric refs, p.10); Figure 1 caption present but figure not extractable as text (p.5)."
+  }
+}

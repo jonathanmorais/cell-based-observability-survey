@@ -1,0 +1,9 @@
+# Reproducing the results in results/ needs only the Python standard library
+# (csv, json, glob, os, sys). Python >= 3.10.
+#
+# Auditing the repository (Gate 5) needs the osaudit tool, installed separately:
+#   uv tool install git+https://github.com/ASSERT-KTH/osaudit
+# or, from a clone:
+#   uv venv && uv pip install -e '.[dev]'
+#
+# No third-party runtime dependencies.

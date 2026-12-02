@@ -1,0 +1,37 @@
+{
+  "id": "R00630",
+  "bib": {
+    "authors": "Midhun Michael Nelavala, Albin Joseph, Ajo Augustine",
+    "title": "Protocol-Aware Chaos Engineering for SWIFT Gpi-Compatible Microservices: A Framework for Five-Nines Cross-Border Payment Resilience",
+    "venue": "Journal of Intelligent Decision Making and Information Science",
+    "year": "2026",
+    "volume_issue_pages": "Volume 3(10s), 621-637",
+    "doi": "10.17762/jidmis.v3.2748"
+  },
+  "study_type": "technique proposal",
+  "context": "Instrumented seven-component gpi-compatible cross-border payment topology (payment API gateway, validation, sanctions screening, routing, gpi tracker, FX, liquidity) implemented as containerised Java/Spring Boot services over mutual TLS on a three-node Kubernetes cluster (16 vCPU, 64 GB RAM per node, Ubuntu 24.04 LTS); external SWIFT network replaced by a protocol-faithful gpi/ISO 20022 sandbox (pacs.008/pacs.002, UETR-keyed tracker); gpi Tracker backed by a replicated datastore; no specific service mesh (Istio/Linkerd/Envoy/Cilium) named for the testbed (p.6, p.8-9, Table 1 p.9)",
+  "strands": ["S-ISO"],
+  "rq1_signals": "Distributed tracing keyed on the UETR so a payment's full path is a single trace, per-service metrics, and an independent SLO monitor used by the safety controller (p.9; Table 1 p.9). Steady-state hypothesis expressed in gpi SLOs, e.g. p99 end-to-end confirmation latency of a gpi leg and payment-confirmation rate (p.7). Availability computed from successful vs failed payment confirmations; MTTR from fault onset to steady-state restoration; per-request latency recorded for percentiles (p.10). Attribution units: payment (UETR), service, gpi leg, fault class (p.7, p.9-10). No tracing/metrics tool names given (NR).",
+  "rq2_isolation": "Blast radius is declared per experiment as 'the maximum fraction of traffic or set of instances it may affect', together with abort conditions; an independent safety controller on a separate control path monitors SLOs and triggers automatic abort and rollback on breach (p.7). Measured as share of in-flight requests affected by an injected fault under three safety regimes: no containment 38 percent, blast-radius cap 6.5 percent, cap plus automatic abort on SLO breach 1.2 percent (p.12, Figure 7). Evaluation by fault injection across five fault classes (infrastructure, network, protocol/message, correlation/state, dependency), 30 baseline and 30 hardened paired runs per class (300 runs), 12-week campaign, two-sided paired t-test with Wilcoxon signed-rank confirmation (p.6-7, p.9-10). Availability rose from 99.82-99.94 percent (baseline) to 99.997-99.999 percent (hardened) (p.10); MTTR reduced 74-79 percent, network partition 268 s to 58 s (p.11). Faults also injected at the boundary to the external network via the sandbox (p.6).",
+  "rq3_cardinality": "NR",
+  "rq4_isolation_unit_as_dimension": "No. Blast radius is defined as a fraction of traffic or set of instances per experiment ('the blast radius (the maximum fraction of traffic or set of instances it may affect)', p.7) and faults are injected 'at the boundary to the external network' (p.6), but telemetry is not labelled with a cell/partition/shard/tenant/fault-domain dimension, and traffic or errors crossing such a boundary are not measured.",
+  "rq5_export_business": "NR",
+  "evaluation": "Design-science evaluation of the framework prototype against an un-hardened baseline on the gpi-compatible testbed (p.8). Closed-loop load generator submitting cross-border payment instructions at a sustained rate calibrated to a representative gpi profile (single- and cross-currency transfers, realistic corridor-latency distribution, small fraction requiring sanctions escalation; each with a unique UETR); steady-state and experiment regimes (p.9). Five fault classes x 2 conditions x 30 runs = 300 runs over 12 weeks; metrics: availability, MTTR, p99 latency, share of requests affected, defects discovered; means with 95 percent CIs, paired t-test and Wilcoxon signed-rank (p.9-10). Qualitative capability comparison against existing tooling categories (Table 2, p.13-14). Absolute load rate and CI values are not stated in the text.",
+  "key_findings": [
+    "After chaos-driven hardening, availability rose from 99.82-99.94 percent to 99.997-99.999 percent across five fault classes, with the largest gains in the protocol/message and correlation/state classes (p.10)",
+    "MTTR fell by 74-79 percent across fault classes (network partition 268 s to 58 s), described as the largest contributor to availability gains (p.11)",
+    "Requests affected by an experiment fell from 38 percent (no containment) to 6.5 percent (blast-radius cap) to 1.2 percent (cap plus automatic abort on SLO breach) (p.12)",
+    "The 12-week campaign surfaced 42 resilience defects, 26 (62 percent) in protocol/message and correlation/state classes that infrastructure-only chaos would not reach (p.13, p.14)"
+  ],
+  "quality": {
+    "Q1_aims_clear": "yes",
+    "Q2_context_described": "yes",
+    "Q3_method_reproducible": "partly",
+    "Q4_empirical_evaluation": "yes",
+    "Q5_results_quantified": "partly",
+    "Q6_threats_limitations_discussed": "yes",
+    "Q7_artifacts_available": "no",
+    "peer_reviewed": "yes",
+    "integrity_flags": "In-text citation 'Nakivo & practitioners, 2020' (p.5) has no entry in the reference list; references [7]-[15] (Dragoni, Newman, Torkura, Sharma, Netflix, Allspaw, Ford, Butcher) are never cited in the text; the reference list is numbered but the text uses author-year citations. The abstract and Section 4.4 say results are means with 95 percent confidence intervals and paired t-tests (p.1, p.10), but no CI values, test statistics or p-values appear in the text. The workload rate and transaction volumes are not given. No code, data or harness is released."
+  }
+}

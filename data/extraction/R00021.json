@@ -1,0 +1,40 @@
+{
+ "id": "R00021",
+ "bib": {
+  "authors": "Ming Chen, Muhammed Tawfiqul Islam, Maria Rodriguez Read, Rajkumar Buyya",
+  "title": "iDynamics: A Configurable Emulation Framework for Evaluating Microservice Scheduling Policies under Controllable Cloud–Edge Dynamics",
+  "venue": "arXiv:2503.16029v5 [cs.DC] (preprint)",
+  "year": "2026 (arXiv v5 stamp '21 Jun 2026', p.1)",
+  "volume_issue_pages": "NR",
+  "doi": "NR"
+ },
+ "study_type": "technique proposal",
+ "context": "iDynamics emulation framework (Graph Dynamics Analyzer, Networking Dynamics Manager, Scheduling Policy Extender), targeting Kubernetes + Istio (p.4). Testbed: 46-node Kubernetes cloud–edge cluster of VMs on a university research cloud (1 control-plane node, 16 cores/64GiB; 45 workers: 10 with 4 cores/16GiB, 35 with 2 cores/9GiB); Kubernetes v1.36.0, Calico v3.32.0 CNI, Istio v1.30.0, CRI-O v1.36.0, Ubuntu 22.04.2, kernel 5.15.0; baseline inter-node latency 0.2–1 ms, ~16–22 Gbps bandwidth; cloud–edge conditions emulated by injected delay/bandwidth (p.10). Each pod runs an Envoy sidecar (p.5). Benchmarks: Social Network (DeathStarBench, 27 services) (p.6, p.10), Online Boutique (12 services) and a CPU-only MoE-style microbenchmark (p.10, p.14).",
+ "strands": [
+  "S-OBS",
+  "S-CARD"
+ ],
+ "rq1_signals": "Signals come from the Istio service mesh: Envoy sidecars intercept service-to-service traffic (p.5). Edge weights are Prometheus counters istio_tcp_sent_bytes_total and istio_tcp_received_bytes_total, aggregated over source workload and destination workload labels per application namespace and monitoring interval Δt. 'Traffic stress' is the mean bidirectional byte rate (Eq. 1) of each upstream–downstream (UM–DM) pair (p.6). The paper names the monitoring stack as Istio, Jaeger and Prometheus (p.4). Sidecar CPU and memory overhead was measured with Prometheus/cAdvisor (p.5). Cross-node delay and bandwidth are measured by DaemonSet agents (curl-based for delay, iperf3-based for bandwidth) that report to a control-plane plugin over TCP (p.8). Utility functions use Prometheus to collect node resource usage and network metrics (p.9). Attribution units: microservice/workload (directed UM–DM edge, replicas aggregated), application namespace, and node pairs for network state (p.5-6, p.8). The Analyzer only needs telemetry that exposes source workload, destination workload and traffic-volume counters, so other meshes can be supported (p.5). eBPF/XDP is mentioned only as future work, as a data-plane mechanism (p.15).",
+ "rq2_isolation": "NR. The paper does not define or measure fault isolation, containment, propagation or blast radius between services. Closest related items: (a) 'reserved channels' keep non-experimental traffic out of the emulation. Measured delay stayed at 0.21–0.71 ms to the control-plane node and 14.8–15.3 ms to google.com while worker-to-worker delays were injected (p.7, p.11). (b) Limitation: destination-worker shaping on the Calico overlay 'can affect other selected-worker overlay packets'. The authors therefore treat fault-injection results as 'controlled policy experiments, not as a proof of perfect traffic isolation' (p.14). Isolation is listed only as a possible future policy objective (p.15).",
+ "rq3_cardinality": "Aggregation is used to limit monitoring-plane load. A dense builder would enumerate all M(M−1) service pairs and issue 2M(M−1) pair-wise Prometheus queries. Algorithm 1 instead issues two aggregate Prometheus queries (sent and received vectors grouped by source/destination labels) and builds edges only for observed non-zero pairs. Zero-traffic pairs are not stored, and the result is exact for the monitoring interval (p.6). Measured query-count reduction: 132.0× (Online Boutique) and 702.0× (Social Network), with p95 total overhead of 11.405 ms and 10.354 ms (p.10). Synthetic sparse build p95: 42.300 ms at 1K services/4K edges (dense pair-scan 111.331 ms), rising to 2696.727 ms at 50K services/200K edges, against ~5B logical dense queries (p.10). Storage back-end: Prometheus. No TSDB vs columnar/OLAP comparison, no sampling and no label-cardinality discussion (NR).",
+ "rq4_isolation_unit_as_dimension": "No. Telemetry is labelled by source workload and destination workload and scoped per application namespace (p.6). Network state is per directed node pair (p.11). Costs that cross node boundaries appear only in policy objectives (Eq. 5: w_t(μ,σ)·delay between the assigned nodes) (p.9). No cell, partition, shard, tenant, fault-domain or datacenter label, and no measurement of traffic or errors crossing such a boundary.",
+ "rq5_export_business": "NR",
+ "evaluation": "Five research questions (p.10). (1) Istio sidecar overhead: a two-service Fortio benchmark at 100 qps, 16 connections, 15 s, 1024-byte payloads, five repetitions, with 5/20/45-node placement pools (p.5). (2) Algorithm 1 overhead on Online Boutique, Social Network and synthetic graphs of 1K–50K services (p.10). (3) Delay and bandwidth emulation accuracy over 72 directed pairs in a 9-worker matrix, using distributed agents and iperf3 saturation (p.10-11). (4) Trace providers (distance-random, burst-correlated, CSV replay), with latency calibrated against RIPE Atlas ping data (2,756 RTT samples from eight probes) (p.11-12). (5) Continuous call-graph evolution under step, linear, sinusoidal and Markov request mixes. Social Network at 90 QPS, 5-s intervals, 45 nodes, 200/500/1000 steps, comparing K8s default, CGA and HDA policies on response time, Top-3 hotspot churn, weighted edge distance and active edges (p.12-13). (6) Generality: Online Boutique and the CPU-only MoE microbenchmark with 45 workers and 5 replicas per service (p.14).",
+ "key_findings": [
+  "Istio sidecars added 4.299–5.141 ms p95 latency per request (1.825–1.880 ms to 6.123–7.021 ms). Throughput stayed ~100 rps (reduction <0.04 rps). Combined sidecars used 0.033–0.043 CPU cores and 66.9–70.0 MiB (p.5).",
+  "Sparse call-graph construction used 2 aggregate Prometheus queries instead of 2M(M−1): 132.0× and 702.0× query reduction for Online Boutique and Social Network, with p95 total overhead of 11.405 ms and 10.354 ms. Local build p95 was <0.6 ms, so live cost is dominated by Prometheus query latency (p.10).",
+  "Destination-oriented tc emulation over 72 pairs: mean absolute delay error 0.274 ms (p95 0.852, max 1.210 ms). Mean bandwidth relative error 4.28% (p95 13.66%, max 27.47%). Reserved control-plane and external channels were unaffected (p.11).",
+  "Across all request-mix modes and horizons, HDA had the lowest response time, followed by CGA and then K8s default (e.g., Markov at 1000 steps: 98.76 vs 103.20 vs 109.75 ms). Markov mixes had the highest Top-3 hotspot churn, up to 0.155. The authors state that HDA is not claimed to be universally superior (p.13)."
+ ],
+ "quality": {
+  "Q1_aims_clear": "yes",
+  "Q2_context_described": "yes",
+  "Q3_method_reproducible": "partly",
+  "Q4_empirical_evaluation": "yes",
+  "Q5_results_quantified": "yes",
+  "Q6_threats_limitations_discussed": "yes",
+  "Q7_artifacts_available": "yes",
+  "peer_reviewed": "no (preprint)",
+  "integrity_flags": "(1) The text calls the Table VIII values 'same-snapshot modeled response time' (p.13), and the conclusion says 'modeled response-time estimates' (p.15). The Table VIII notes say 'measured performance' (p.13), which is inconsistent. (2) Table VIII policy response times have no repetitions, variance or uncertainty values, even though the table title says 'uncertainty' (p.13). (3) The authors rate their own work in the capability comparison (Table I), which includes their own prior system TraDE [19] (p.2). Otherwise none observed."
+ }
+}
