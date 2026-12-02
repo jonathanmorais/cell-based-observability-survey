@@ -1,0 +1,41 @@
+{
+ "studies_included": 23,
+ "studies_fully_analysed": 17,
+ "quality_scores": {
+  "R00006": 5.5,
+  "R00008": 4.5,
+  "R00021": 6.5,
+  "R00068": 2.0,
+  "R00197": 3.0,
+  "R00283": 3.0,
+  "R00469": 2.5,
+  "R00630": 5.0,
+  "R00671": 3.0,
+  "R00681": 4.0,
+  "R00688": 1.5,
+  "R00705": 2.0,
+  "R00752": 5.5,
+  "R00767": 2.0,
+  "R00809": 6.0,
+  "R00811": 4.5,
+  "R00842": 2.5
+ },
+ "quality_score_max": 7,
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "scripts/quality.py"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "data/extraction",
+    "sha256": "21d1ab074f6cdd9f41458ddb07ddbd5b4bcb555a7c40d336c5927277915c8c9b"
+   }
+  ],
+  "commit": "88a8ce7eeb4b96f376bdb4b6f767430435458189",
+  "now": "2026-12-02T00:00:00Z",
+  "osaudit": "0.7.0"
+ }
+}

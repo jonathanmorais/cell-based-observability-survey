@@ -1,0 +1,23 @@
+{
+ "candidates_after_keyword_filter": 226,
+ "new_not_in_search1": 155,
+ "selected_on_title_abstract": 12,
+ "added_from_web": 2,
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "scripts/search2_counts.py"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "data/raw/search2",
+    "sha256": "bdf536e91a839ebb846f0fcdbfd13f137174d311a541d003f4c5fac090541843"
+   }
+  ],
+  "commit": "88a8ce7eeb4b96f376bdb4b6f767430435458189",
+  "now": "2026-12-02T00:00:00Z",
+  "osaudit": "0.7.0"
+ }
+}

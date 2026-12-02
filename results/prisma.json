@@ -1,0 +1,42 @@
+{
+ "search1": {
+  "identified_total": 1067,
+  "identified_arxiv": 80,
+  "identified_semantic_scholar": 987,
+  "duplicates_removed": 92,
+  "records_screened": 975,
+  "records_excluded": 642,
+  "records_unclear": 227,
+  "advanced_include": 106,
+  "excluded_by_code": {
+   "E1": 66,
+   "E2": 131,
+   "E3": 104,
+   "E4": 341
+  },
+  "reports_assessed": 34,
+  "reports_excluded": 11,
+  "studies_included": 23
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "scripts/prisma_counts.py"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "data/raw/search1",
+    "sha256": "123e2ca141046f9ff0e4fc55a522bc3fd362039a802ce6e3d772387e7f9460d9"
+   },
+   {
+    "path": "data/screening",
+    "sha256": "d6920b42a538676d9d14337be2030d2f30fe6bb314349581762cad0e648d4875"
+   }
+  ],
+  "commit": "88a8ce7eeb4b96f376bdb4b6f767430435458189",
+  "now": "2026-12-02T00:00:00Z",
+  "osaudit": "0.7.0"
+ }
+}

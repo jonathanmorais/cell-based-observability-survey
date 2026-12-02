@@ -1,0 +1,41 @@
+{
+ "title_abstract": {
+  "n": 975,
+  "both_advance": 270,
+  "both_exclude": 669,
+  "a_only_advance": 23,
+  "b_only_advance": 13,
+  "conflicts": 36,
+  "observed_agreement": 0.9631,
+  "kappa": 0.911,
+  "pabak": 0.926
+ },
+ "full_text": {
+  "n": 34,
+  "both_advance": 23,
+  "both_exclude": 10,
+  "a_only_advance": 1,
+  "b_only_advance": 0,
+  "conflicts": 1,
+  "observed_agreement": 0.9706,
+  "kappa": 0.931,
+  "pabak": 0.941
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "scripts/agreement.py"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "data/screening",
+    "sha256": "d6920b42a538676d9d14337be2030d2f30fe6bb314349581762cad0e648d4875"
+   }
+  ],
+  "commit": "88a8ce7eeb4b96f376bdb4b6f767430435458189",
+  "now": "2026-12-02T00:00:00Z",
+  "osaudit": "0.7.0"
+ }
+}
